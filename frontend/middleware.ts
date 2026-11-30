@@ -582,9 +582,102 @@ function collegeContentHtml(inst: InstitutionDetail, reviews: PublicReview[], ta
 // ---- src/lib/seo/siteSeo.ts (inlined) ----
 
 const homeSeo = {
-  title: 'StudentReview — Know what students really think',
-  description: 'Explore honest student experiences, ratings and reviews of colleges and universities across India.',
+  title: 'College Reviews by Verified Students — StudentReview.in',
+  description:
+    'Honest, anonymous reviews of Indian colleges from verified students: placements, faculty, hostel and admissions at IITs, NITs, IIMs, medical, law and other colleges.',
 };
+
+// ---- src/lib/homeContent.ts (inlined; homeContent.test.ts keeps them identical) ----
+
+// ---- homeContent (shared with middleware.ts) ----
+
+const HOME_COLLEGE_TYPES: { type: string; label: string; blurb: string }[] = [
+  { type: 'IIT', label: 'IITs', blurb: 'Indian Institutes of Technology' },
+  { type: 'NIT', label: 'NITs', blurb: 'National Institutes of Technology' },
+  { type: 'IIIT', label: 'IIITs', blurb: 'Institutes of Information Technology' },
+  { type: 'ENGINEERING_COLLEGE', label: 'Engineering colleges', blurb: 'Private, state and autonomous' },
+  { type: 'MANAGEMENT_INSTITUTE', label: 'MBA colleges', blurb: 'IIMs and business schools' },
+  { type: 'MEDICAL_COLLEGE', label: 'Medical colleges', blurb: 'AIIMS and MBBS colleges' },
+  { type: 'LAW_SCHOOL', label: 'Law colleges', blurb: 'National Law Universities and more' },
+  { type: 'STATE_UNIVERSITY', label: 'State universities', blurb: 'Public universities across India' },
+  { type: 'PRIVATE_UNIVERSITY', label: 'Private universities', blurb: 'Private and deemed universities' },
+  { type: 'ARTS_SCIENCE_COLLEGE', label: 'Arts, science and commerce', blurb: 'DU colleges and more' },
+];
+
+const HOME_POPULAR_COLLEGES: { slug: string; name: string }[] = [
+  { slug: 'indian-institute-of-technology-bombay', name: 'IIT Bombay' },
+  { slug: 'indian-institute-of-technology-delhi', name: 'IIT Delhi' },
+  { slug: 'indian-institute-of-technology-madras', name: 'IIT Madras' },
+  { slug: 'national-institute-of-technology-tiruchirappalli', name: 'NIT Trichy' },
+  { slug: 'international-institute-of-information-technology-hyderabad', name: 'IIIT Hyderabad' },
+  { slug: 'birla-institute-of-technology-and-science-pilani', name: 'BITS Pilani' },
+  { slug: 'delhi-technological-university', name: 'DTU' },
+  { slug: 'vellore-institute-of-technology', name: 'VIT Vellore' },
+  { slug: 'indian-institute-of-management-ahmedabad', name: 'IIM Ahmedabad' },
+  { slug: 'all-india-institute-of-medical-sciences-delhi', name: 'AIIMS Delhi' },
+  { slug: 'national-law-school-of-india-university', name: 'NLSIU Bengaluru' },
+  { slug: 'university-of-delhi', name: 'University of Delhi' },
+  { slug: 'miranda-house', name: 'Miranda House' },
+  { slug: 'shri-ram-college-of-commerce', name: 'SRCC' },
+  { slug: 'jadavpur-university', name: 'Jadavpur University' },
+  { slug: 'anna-university', name: 'Anna University' },
+  { slug: 'osmania-university', name: 'Osmania University' },
+  { slug: 'manipal-academy-of-higher-education', name: 'Manipal (MAHE)' },
+  { slug: 'lovely-professional-university', name: 'LPU' },
+  { slug: 'chandigarh-university', name: 'Chandigarh University' },
+];
+
+const HOME_FAQS: { q: string; a: string }[] = [
+  {
+    q: 'What is StudentReview.in?',
+    a: 'StudentReview.in is an independent website where students review Indian colleges and universities: placements, faculty, infrastructure, hostel, administration and campus life. Applicants and parents use it to hear from people who actually study there before choosing a college.',
+  },
+  {
+    q: 'Are the college reviews genuine?',
+    a: 'Student experience reviews can only be written after verifying that you study or studied at the college, with an official college email or a college ID that our team checks by hand. Every review is also screened by our moderation before it is published.',
+  },
+  {
+    q: 'Is my review anonymous?',
+    a: 'Yes. Your name, email and ID are never shown with your review, not even to the college. Reviews show only whether you are a verified student or alumnus, and a batch year once a college has enough reviews that it cannot identify you.',
+  },
+  {
+    q: 'Can colleges edit or delete reviews?',
+    a: 'No. Colleges cannot edit, hide or remove reviews, and they cannot pay to change ratings. A college that claims its profile can only reply publicly to reviews and answer questions.',
+  },
+  {
+    q: 'Is StudentReview free?',
+    a: 'Yes. Reading reviews, writing reviews and asking questions are free for students and parents.',
+  },
+  {
+    q: 'Can I review a college I applied to but did not join?',
+    a: 'Yes. Admission-experience reviews are open to anyone who applied, whether you were admitted or not, and need no verification. They describe the counselling, interview and admission process rather than life as a student.',
+  },
+];
+
+// ---- end homeContent ----
+
+function homeContentHtml(guides: { slug: string; title: string; description: string }[]): string {
+  const types = HOME_COLLEGE_TYPES.map((t) => `<li><a href="/colleges?type=${t.type}">${escapeHtml(t.label)}</a>: ${escapeHtml(t.blurb)}</li>`).join('');
+  const popular = HOME_POPULAR_COLLEGES.map((c) => `<li><a href="/college/${c.slug}">${escapeHtml(c.name)} reviews</a></li>`).join('');
+  const guideItems = guides.map((g) => `<li><a href="/guides/${g.slug}">${escapeHtml(g.title)}</a>: ${escapeHtml(g.description)}</li>`).join('');
+  const faqs = HOME_FAQS.map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('');
+  return `
+    <h1>College reviews by verified students</h1>
+    <p>Honest, anonymous reviews of Indian colleges and universities from verified students: placements, faculty, infrastructure, hostel, administration and admissions.</p>
+    <h2>Explore college reviews by type</h2><ul>${types}</ul>
+    <h2>Popular colleges</h2><ul>${popular}</ul><p><a href="/colleges">All colleges</a></p>
+    ${guideItems ? `<h2>Guides for choosing a college</h2><ul>${guideItems}</ul>` : ''}
+    <h2>Frequently asked questions</h2>${faqs}
+  `;
+}
+
+function homeFaqStructuredData() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: HOME_FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  };
+}
 
 function homeStructuredData(origin: string) {
   return [
@@ -759,9 +852,11 @@ async function handleHome(request: Request, origin: string): Promise<Response> {
     title: homeSeo.title,
     description: homeSeo.description,
     canonical: `${origin}/`,
-    structuredData: homeStructuredData(origin),
+    structuredData: [...homeStructuredData(origin), homeFaqStructuredData()],
   });
-  return botResponse(html);
+  const guidesRes = await fetch(`${API_BASE}/guides`).catch(() => null);
+  const guides = guidesRes && guidesRes.ok ? (((await guidesRes.json()) as { data: { slug: string; title: string; description: string }[] }).data ?? []) : [];
+  return botResponse(injectRootContent(html, homeContentHtml(guides)));
 }
 
 async function handleCollegesListing(request: Request, origin: string): Promise<Response> {
@@ -770,7 +865,23 @@ async function handleCollegesListing(request: Request, origin: string): Promise<
     description: collegesListingSeo.description,
     canonical: `${origin}/colleges`,
   });
-  return botResponse(html);
+  // Every college as a plain link, so crawlers can reach all college pages
+  // from one place (the visitor page loads them 16 at a time).
+  const all: { slug: string; name: string }[] = [];
+  for (let page = 1; page <= 10; page++) {
+    const res = await fetch(`${API_BASE}/institutions?sort=name&pageSize=50&page=${page}`).catch(() => null);
+    if (!res || !res.ok) break;
+    const items = (((await res.json()) as { data: { slug: string; name: string }[] }).data ?? []);
+    all.push(...items);
+    if (items.length < 50) break;
+  }
+  const links = all.map((c) => `<li><a href="/college/${c.slug}">${escapeHtml(c.name)}</a></li>`).join('');
+  return botResponse(
+    injectRootContent(
+      html,
+      `<h1>Colleges in India: student reviews</h1><p>Browse ${all.length} colleges and universities with verified student reviews, admission steps and FAQs.</p><ul>${links}</ul>`,
+    ),
+  );
 }
 
 async function handleRankings(request: Request, origin: string, metricSlug?: string): Promise<Response | undefined> {

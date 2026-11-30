@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Helmet } from 'react-helmet-async';
 import { institutionsApi } from '@/api/institutions.api';
@@ -12,7 +13,10 @@ import { collegesListingSeo } from '@/lib/seo/siteSeo';
 export function CollegesListingPage() {
   const [page, setPage] = useState(1);
   const [sort, setSort] = useState<'relevant' | 'rating' | 'reviews' | 'name'>('reviews');
-  const [filters, setFilters] = useState(EMPTY_FILTERS);
+  // Links such as /colleges?type=IIT (home page "Explore by type") open with
+  // that filter applied.
+  const [searchParams] = useSearchParams();
+  const [filters, setFilters] = useState(() => ({ ...EMPTY_FILTERS, type: searchParams.get('type') ?? '' }));
   const [slowLoad, setSlowLoad] = useState(false);
   const pageSize = 16;
 

@@ -2,8 +2,9 @@
 // client-side <Helmet> usage and middleware.ts's edge-rendered HTML for bots.
 
 export const homeSeo = {
-  title: 'StudentReview — Know what students really think',
-  description: 'Explore honest student experiences, ratings and reviews of colleges and universities across India.',
+  title: 'College Reviews by Verified Students — StudentReview.in',
+  description:
+    'Honest, anonymous reviews of Indian colleges from verified students: placements, faculty, hostel and admissions at IITs, NITs, IIMs, medical, law and other colleges.',
 };
 
 export function homeStructuredData(origin: string) {

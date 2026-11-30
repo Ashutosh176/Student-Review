@@ -14,6 +14,8 @@ import { useScrollOutProgress } from '@/hooks/useScrollOutProgress';
 import { useHeroVisibilityStore } from '@/store/heroVisibilityStore';
 import { HEADER_HEIGHT_PX } from '@/components/SiteHeader';
 import { homeSeo, homeStructuredData } from '@/lib/seo/siteSeo';
+import { guidesApi } from '@/api/guides.api';
+import { HOME_COLLEGE_TYPES, HOME_FAQS, HOME_POPULAR_COLLEGES } from '@/lib/homeContent';
 
 export function HomePage() {
   const statsQuery = useQuery({ queryKey: ['institutions', 'stats'], queryFn: institutionsApi.stats, staleTime: 5 * 60 * 1000 });
@@ -27,6 +29,7 @@ export function HomePage() {
     queryFn: () => institutionsApi.list({ sort: 'rating', pageSize: 4 }),
   });
   const latestReviewsQuery = useQuery({ queryKey: ['reviews', 'latest'], queryFn: () => reviewsApi.latest(3) });
+  const guidesQuery = useQuery({ queryKey: ['guides'], queryFn: guidesApi.list, staleTime: 10 * 60 * 1000 });
 
   // The header's nav/search transition tracks this continuously (0 = hero
   // fully visible, 1 = hero fully scrolled out from under the sticky
@@ -44,7 +47,14 @@ export function HomePage() {
   useEffect(() => clearHero, [clearHero]);
 
   const origin = 'https://studentreview.in';
-  const structuredData = homeStructuredData(origin);
+  const structuredData = [
+    ...homeStructuredData(origin),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: HOME_FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ];
 
   return (
     <>
@@ -126,6 +136,56 @@ export function HomePage() {
         )}
       </section>
 
+      <section className="border-t border-line px-4 py-10 sm:px-7">
+        <h2 className="mb-1 text-lg">Explore college reviews by type</h2>
+        <p className="mb-4 text-[13.5px] text-sub">Verified student reviews, admission steps and FAQs for every college on StudentReview.</p>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {HOME_COLLEGE_TYPES.map((t) => (
+            <Link
+              key={t.type}
+              to={`/colleges?type=${t.type}`}
+              className="card block transition-colors hover:border-brand"
+            >
+              <div className="text-[14px] font-semibold">{t.label}</div>
+              <div className="mt-0.5 text-[12px] text-sub">{t.blurb}</div>
+            </Link>
+          ))}
+        </div>
+
+        <h2 className="mb-3 mt-9 text-lg">Popular colleges</h2>
+        <div className="flex flex-wrap gap-2">
+          {HOME_POPULAR_COLLEGES.map((c) => (
+            <Link
+              key={c.slug}
+              to={`/college/${c.slug}`}
+              className="rounded-full border border-line px-3 py-1.5 text-[13px] transition-colors hover:border-brand hover:text-brand"
+            >
+              {c.name} reviews
+            </Link>
+          ))}
+          <Link to="/colleges" className="rounded-full px-3 py-1.5 text-[13px] font-medium text-brand hover:underline">
+            All colleges →
+          </Link>
+        </div>
+
+        {guidesQuery.data && guidesQuery.data.length > 0 && (
+          <>
+            <h2 className="mb-3 mt-9 text-lg">Guides for choosing a college</h2>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {guidesQuery.data.slice(0, 6).map((g) => (
+                <Link key={g.slug} to={`/guides/${g.slug}`} className="card block transition-colors hover:border-brand">
+                  <div className="text-[14px] font-semibold leading-snug">{g.title}</div>
+                  <div className="mt-1 line-clamp-2 text-[12.5px] text-sub">{g.description}</div>
+                </Link>
+              ))}
+            </div>
+            <Link to="/guides" className="mt-3 inline-block text-[13px] font-medium text-brand hover:underline">
+              All guides →
+            </Link>
+          </>
+        )}
+      </section>
+
       <HowItWorks institutionCount={statsQuery.data?.institutionCount} />
 
       <CollegesThatListenBand />
@@ -142,6 +202,18 @@ export function HomePage() {
         <Link to="/colleges" className="btn btn-primary">
           Claim Your Profile
         </Link>
+      </section>
+
+      <section className="border-t border-line px-4 py-10 sm:px-7">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="mb-3 text-lg">Frequently asked questions</h2>
+          {HOME_FAQS.map((f) => (
+            <details key={f.q} className="border-b border-line py-3 last:border-0">
+              <summary className="cursor-pointer text-[14px] font-medium">{f.q}</summary>
+              <p className="mt-1.5 text-[13.5px] leading-relaxed text-sub">{f.a}</p>
+            </details>
+          ))}
+        </div>
       </section>
     </>
   );
