@@ -88,14 +88,23 @@ export function GuidePage() {
         </section>
       )}
 
+      {/* Guide readers are mostly applicants who just went through admissions,
+          so lead with the admission-experience review, which needs no
+          verification. Student reviews still require verifying first. */}
       <section className="card mt-10 border-brand/30 bg-brand-light">
-        <h2 className="mb-1 text-base font-bold">Studied somewhere?</h2>
+        <h2 className="mb-1 text-base font-bold">Went through JoSAA, CUET or college admissions?</h2>
         <p className="mb-3 text-[13px] text-sub">
-          An honest, anonymous review of your college helps the next batch make this decision with better information.
+          Share how the counselling, interview or admission process went at a college you applied to, whether you got in or not. It takes about 3
+          minutes, needs no verification, and your name is never shown.
         </p>
-        <Link to="/write-review" className="btn btn-primary btn-sm">
-          Write a review
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link to="/write-review?type=ADMISSION_PROCESS" className="btn btn-primary btn-sm">
+            Share your admission experience
+          </Link>
+          <Link to="/write-review" className="btn btn-ghost btn-sm">
+            Studying already? Review your college
+          </Link>
+        </div>
       </section>
 
       {others.data && others.data.filter((g) => g.slug !== guide.slug).length > 0 && (

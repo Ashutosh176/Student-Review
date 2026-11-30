@@ -35,9 +35,15 @@ export function CollegeOverviewPage() {
             <p className="mb-3 text-[12.5px] text-sub">
               No student has reviewed this college yet. If you study or studied here, your anonymous review helps the next batch decide.
             </p>
-            <Link to={`/write-review?college=${inst.slug}`} className="btn btn-primary btn-sm">
-              Write the first review
-            </Link>
+            <div className="flex flex-wrap gap-2">
+              <Link to={`/write-review?college=${inst.slug}`} className="btn btn-primary btn-sm">
+                Write the first review
+              </Link>
+              <Link to={`/write-review?type=ADMISSION_PROCESS&college=${inst.slug}`} className="btn btn-ghost btn-sm">
+                Applied here? Share your admission experience
+              </Link>
+            </div>
+            <p className="mt-2 text-[11.5px] text-sub">Admission-experience reviews are open to anyone who applied, admitted or not, with no verification needed.</p>
           </div>
         )}
         <div className="card mb-3">
