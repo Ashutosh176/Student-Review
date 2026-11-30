@@ -15,7 +15,7 @@ import { useHeroVisibilityStore } from '@/store/heroVisibilityStore';
 import { HEADER_HEIGHT_PX } from '@/components/SiteHeader';
 import { homeSeo, homeStructuredData } from '@/lib/seo/siteSeo';
 import { guidesApi } from '@/api/guides.api';
-import { HOME_COLLEGE_TYPES, HOME_FAQS, HOME_POPULAR_COLLEGES, homeVideoStructuredData } from '@/lib/homeContent';
+import { HOME_COLLEGE_TYPES, HOME_EXAMS, HOME_FAQS, HOME_POPULAR_COLLEGES, homeVideoStructuredData } from '@/lib/homeContent';
 import { HomeVideoSection } from '@/components/HomeVideoSection';
 
 export function HomePage() {
@@ -87,30 +87,89 @@ export function HomePage() {
           Explore honest student experiences, ratings and reviews of colleges and universities across India.
         </p>
         <SearchBar variant="hero" />
+        <div className="mx-auto mt-4 flex max-w-2xl flex-wrap items-center justify-center gap-2 text-[12.5px]">
+          <span className="text-white/80 [text-shadow:0_1px_8px_rgba(10,16,40,0.6)]">Popular:</span>
+          {HOME_POPULAR_COLLEGES.slice(0, 6).map((c) => (
+            <Link
+              key={c.slug}
+              to={`/college/${c.slug}`}
+              className="rounded-full border border-white/30 bg-white/10 px-3 py-1 text-white backdrop-blur-sm transition-colors hover:bg-white/25"
+            >
+              {c.name}
+            </Link>
+          ))}
+        </div>
+        <p className="mt-5 text-[13px] text-white/90 [text-shadow:0_1px_8px_rgba(10,16,40,0.6)]">
+          Studied somewhere?{' '}
+          <Link to="/write-review" className="font-semibold text-[#F2B705] underline-offset-2 hover:underline">
+            Write an anonymous review →
+          </Link>
+        </p>
+      </section>
+
+      <section className="px-4 pt-9 sm:px-7">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 className="text-lg">Explore college reviews by type</h2>
+            <p className="text-[13.5px] text-sub">Student reviews, admission steps and FAQs for every college on StudentReview.</p>
+          </div>
+          <Link to="/colleges" className="text-[13px] font-semibold text-brand hover:underline">
+            All {statsQuery.data?.institutionCount ?? ''} colleges →
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {HOME_COLLEGE_TYPES.map((t) => {
+            const count = statsQuery.data?.typeCounts?.[t.type];
+            return (
+              <Link
+                key={t.type}
+                to={`/colleges?type=${t.type}`}
+                className="group card flex items-start gap-3 transition-all hover:-translate-y-0.5 hover:border-brand hover:shadow-card"
+              >
+                <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-light text-xl">
+                  {t.icon}
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[14px] font-semibold group-hover:text-brand">{t.label}</span>
+                  <span className="block text-[12px] text-sub">{count ? `${count} colleges` : t.blurb}</span>
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+
+        <div className="mt-6 rounded-card border border-line bg-surface p-4 sm:p-5">
+          <h2 className="mb-3 text-[15px] font-semibold">Preparing for an entrance exam?</h2>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {HOME_EXAMS.map((e) => (
+              <div key={e.exam} className="rounded-xl border border-line bg-white p-3">
+                <div className="text-[14px] font-semibold">{e.exam}</div>
+                <div className="mb-2 text-[11.5px] text-sub">{e.detail}</div>
+                <div className="flex flex-wrap gap-x-3 gap-y-1">
+                  {e.links.map((l) => (
+                    <Link key={l.to} to={l.to} className="text-[12.5px] font-medium text-brand hover:underline">
+                      {l.label} →
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section className="px-4 py-9 sm:px-7">
-        <h3 className="mb-4 text-lg">Trending this week</h3>
-        {trendingQuery.isLoading && <CardSkeletonGrid />}
-        {trendingQuery.data && trendingQuery.data.items.length === 0 && (
-          <div className="mb-9">
-            <EmptyState
-              title="Nothing trending this week yet"
-              description="Colleges trend here when students review them. Studied somewhere? Yours could be first."
-              action={
-                <Link to="/write-review" className="btn btn-primary btn-sm">
-                  Write a review
-                </Link>
-              }
-            />
-          </div>
-        )}
+        {/* Only shown when there is something trending: an empty "nothing
+            trending" box was the first thing visitors saw. */}
         {trendingQuery.data && trendingQuery.data.items.length > 0 && (
-          <div className="mb-9 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-            {trendingQuery.data.items.map((inst) => (
-              <CollegeCard key={inst.id} institution={inst} trending />
-            ))}
-          </div>
+          <>
+            <h3 className="mb-4 text-lg">Trending this week</h3>
+            <div className="mb-9 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+              {trendingQuery.data.items.map((inst) => (
+                <CollegeCard key={inst.id} institution={inst} trending />
+              ))}
+            </div>
+          </>
         )}
 
         <h3 className="mb-4 text-lg">Top rated colleges</h3>
@@ -140,29 +199,14 @@ export function HomePage() {
 
       <HomeVideoSection />
 
-      <section className="border-t border-line px-4 py-10 sm:px-7">
-        <h2 className="mb-1 text-lg">Explore college reviews by type</h2>
-        <p className="mb-4 text-[13.5px] text-sub">Verified student reviews, admission steps and FAQs for every college on StudentReview.</p>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {HOME_COLLEGE_TYPES.map((t) => (
-            <Link
-              key={t.type}
-              to={`/colleges?type=${t.type}`}
-              className="card block transition-colors hover:border-brand"
-            >
-              <div className="text-[14px] font-semibold">{t.label}</div>
-              <div className="mt-0.5 text-[12px] text-sub">{t.blurb}</div>
-            </Link>
-          ))}
-        </div>
-
-        <h2 className="mb-3 mt-9 text-lg">Popular colleges</h2>
+      <section className="px-4 py-10 sm:px-7">
+        <h2 className="mb-3 text-lg">Popular colleges</h2>
         <div className="flex flex-wrap gap-2">
           {HOME_POPULAR_COLLEGES.map((c) => (
             <Link
               key={c.slug}
               to={`/college/${c.slug}`}
-              className="rounded-full border border-line px-3 py-1.5 text-[13px] transition-colors hover:border-brand hover:text-brand"
+              className="rounded-full border border-line bg-white px-3 py-1.5 text-[13px] transition-colors hover:border-brand hover:text-brand"
             >
               {c.name} reviews
             </Link>
@@ -177,7 +221,8 @@ export function HomePage() {
             <h2 className="mb-3 mt-9 text-lg">Guides for choosing a college</h2>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {guidesQuery.data.slice(0, 6).map((g) => (
-                <Link key={g.slug} to={`/guides/${g.slug}`} className="card block transition-colors hover:border-brand">
+                <Link key={g.slug} to={`/guides/${g.slug}`} className="card block transition-all hover:-translate-y-0.5 hover:border-brand hover:shadow-card">
+                  <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-[#B88A00]">Guide</div>
                   <div className="text-[14px] font-semibold leading-snug">{g.title}</div>
                   <div className="mt-1 line-clamp-2 text-[12.5px] text-sub">{g.description}</div>
                 </Link>

@@ -24,7 +24,7 @@ export interface SearchFilterOptions {
 
 export const institutionsApi = {
   stats: async () => {
-    const res = await api.get<ApiSuccess<{ institutionCount: number; verifiedReviewCount: number }>>('/institutions/stats');
+    const res = await api.get<ApiSuccess<{ institutionCount: number; verifiedReviewCount: number; typeCounts?: Record<string, number> }>>('/institutions/stats');
     return res.data.data;
   },
   filters: async (state?: string) => {

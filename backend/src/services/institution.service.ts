@@ -20,11 +20,14 @@ const ALL_CATEGORIES: RatingCategory[] = [
 
 // Backs the homepage trust strip — real counts instead of hardcoded marketing copy.
 export async function platformStats() {
-  const [institutionCount, verifiedReviewCount] = await Promise.all([
+  const [institutionCount, verifiedReviewCount, byType] = await Promise.all([
     prisma.institution.count({ where: { status: 'APPROVED' } }),
     prisma.review.count({ where: { ...publicReviewWhere(), verifiedStudent: true } }),
+    prisma.institution.groupBy({ by: ['type'], where: { status: 'APPROVED' }, _count: { _all: true } }),
   ]);
-  return { institutionCount, verifiedReviewCount };
+  // Per-type college counts for the home page "Explore by type" tiles.
+  const typeCounts = Object.fromEntries(byType.map((t) => [t.type, t._count._all]));
+  return { institutionCount, verifiedReviewCount, typeCounts };
 }
 
 // Any student can propose a new college; it stays invisible to the public

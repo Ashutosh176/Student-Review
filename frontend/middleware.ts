@@ -591,17 +591,17 @@ const homeSeo = {
 
 // ---- homeContent (shared with middleware.ts) ----
 
-const HOME_COLLEGE_TYPES: { type: string; label: string; blurb: string }[] = [
-  { type: 'IIT', label: 'IITs', blurb: 'Indian Institutes of Technology' },
-  { type: 'NIT', label: 'NITs', blurb: 'National Institutes of Technology' },
-  { type: 'IIIT', label: 'IIITs', blurb: 'Institutes of Information Technology' },
-  { type: 'ENGINEERING_COLLEGE', label: 'Engineering colleges', blurb: 'Private, state and autonomous' },
-  { type: 'MANAGEMENT_INSTITUTE', label: 'MBA colleges', blurb: 'IIMs and business schools' },
-  { type: 'MEDICAL_COLLEGE', label: 'Medical colleges', blurb: 'AIIMS and MBBS colleges' },
-  { type: 'LAW_SCHOOL', label: 'Law colleges', blurb: 'National Law Universities and more' },
-  { type: 'STATE_UNIVERSITY', label: 'State universities', blurb: 'Public universities across India' },
-  { type: 'PRIVATE_UNIVERSITY', label: 'Private universities', blurb: 'Private and deemed universities' },
-  { type: 'ARTS_SCIENCE_COLLEGE', label: 'Arts, science and commerce', blurb: 'DU colleges and more' },
+const HOME_COLLEGE_TYPES: { type: string; label: string; blurb: string; icon: string }[] = [
+  { type: 'IIT', label: 'IITs', blurb: 'Indian Institutes of Technology', icon: '⚙️' },
+  { type: 'NIT', label: 'NITs', blurb: 'National Institutes of Technology', icon: '🏛️' },
+  { type: 'IIIT', label: 'IIITs', blurb: 'Institutes of Information Technology', icon: '💻' },
+  { type: 'ENGINEERING_COLLEGE', label: 'Engineering colleges', blurb: 'Private, state and autonomous', icon: '🛠️' },
+  { type: 'MANAGEMENT_INSTITUTE', label: 'MBA colleges', blurb: 'IIMs and business schools', icon: '📊' },
+  { type: 'MEDICAL_COLLEGE', label: 'Medical colleges', blurb: 'AIIMS and MBBS colleges', icon: '🩺' },
+  { type: 'LAW_SCHOOL', label: 'Law colleges', blurb: 'National Law Universities and more', icon: '⚖️' },
+  { type: 'STATE_UNIVERSITY', label: 'State universities', blurb: 'Public universities across India', icon: '🎓' },
+  { type: 'PRIVATE_UNIVERSITY', label: 'Private universities', blurb: 'Private and deemed universities', icon: '🏫' },
+  { type: 'ARTS_SCIENCE_COLLEGE', label: 'Arts, science and commerce', blurb: 'DU colleges and more', icon: '📚' },
 ];
 
 const HOME_POPULAR_COLLEGES: { slug: string; name: string }[] = [
@@ -625,6 +625,44 @@ const HOME_POPULAR_COLLEGES: { slug: string; name: string }[] = [
   { slug: 'manipal-academy-of-higher-education', name: 'Manipal (MAHE)' },
   { slug: 'lovely-professional-university', name: 'LPU' },
   { slug: 'chandigarh-university', name: 'Chandigarh University' },
+];
+
+// "Preparing for an exam?" shortcuts: each entrance exam to the colleges it
+// leads to and the most useful guide.
+const HOME_EXAMS: { exam: string; detail: string; links: { label: string; to: string }[] }[] = [
+  {
+    exam: 'JEE Main & Advanced',
+    detail: 'B.Tech, B.Arch',
+    links: [
+      { label: 'IITs', to: '/colleges?type=IIT' },
+      { label: 'NITs', to: '/colleges?type=NIT' },
+      { label: 'IIITs', to: '/colleges?type=IIIT' },
+      { label: 'JoSAA guide', to: '/guides/josaa-counselling-explained' },
+    ],
+  },
+  {
+    exam: 'NEET (UG)',
+    detail: 'MBBS',
+    links: [{ label: 'Medical colleges', to: '/colleges?type=MEDICAL_COLLEGE' }],
+  },
+  {
+    exam: 'CAT',
+    detail: 'MBA, PGDM',
+    links: [{ label: 'MBA colleges', to: '/colleges?type=MANAGEMENT_INSTITUTE' }],
+  },
+  {
+    exam: 'CLAT',
+    detail: 'BA LLB, LLM',
+    links: [{ label: 'Law colleges', to: '/colleges?type=LAW_SCHOOL' }],
+  },
+  {
+    exam: 'CUET (UG)',
+    detail: 'BA, B.Sc, B.Com',
+    links: [
+      { label: 'Arts, science & commerce', to: '/colleges?type=ARTS_SCIENCE_COLLEGE' },
+      { label: 'Universities', to: '/colleges?type=STATE_UNIVERSITY' },
+    ],
+  },
 ];
 
 const HOME_FAQS: { q: string; a: string }[] = [
@@ -691,6 +729,7 @@ function homeContentHtml(guides: { slug: string; title: string; description: str
     <video src="${HOME_VIDEO.src}" poster="${HOME_VIDEO.poster}" controls preload="none"></video>
     <p>${escapeHtml(HOME_VIDEO.description)}</p>
     <h2>Explore college reviews by type</h2><ul>${types}</ul>
+    <h2>Preparing for an entrance exam?</h2><ul>${HOME_EXAMS.map((e) => `<li>${escapeHtml(e.exam)} (${escapeHtml(e.detail)}): ${e.links.map((l) => `<a href="${l.to}">${escapeHtml(l.label)}</a>`).join(', ')}</li>`).join('')}</ul>
     <h2>Popular colleges</h2><ul>${popular}</ul><p><a href="/colleges">All colleges</a></p>
     ${guideItems ? `<h2>Guides for choosing a college</h2><ul>${guideItems}</ul>` : ''}
     <h2>Frequently asked questions</h2>${faqs}
