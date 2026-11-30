@@ -654,6 +654,29 @@ const HOME_FAQS: { q: string; a: string }[] = [
   },
 ];
 
+const HOME_VIDEO = {
+  src: '/video/how-studentreview-works.mp4',
+  poster: '/video/how-studentreview-works-poster.jpg',
+  name: 'How StudentReview.in works',
+  description:
+    'A 20-second introduction to StudentReview.in: verified students review their colleges anonymously, and no college can edit or remove a review.',
+  uploadDate: '2026-11-30',
+  duration: 'PT21S',
+};
+
+function homeVideoStructuredData(origin: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: HOME_VIDEO.name,
+    description: HOME_VIDEO.description,
+    thumbnailUrl: `${origin}${HOME_VIDEO.poster}`,
+    contentUrl: `${origin}${HOME_VIDEO.src}`,
+    uploadDate: HOME_VIDEO.uploadDate,
+    duration: HOME_VIDEO.duration,
+  };
+}
+
 // ---- end homeContent ----
 
 function homeContentHtml(guides: { slug: string; title: string; description: string }[]): string {
@@ -664,6 +687,9 @@ function homeContentHtml(guides: { slug: string; title: string; description: str
   return `
     <h1>College reviews by verified students</h1>
     <p>Honest, anonymous reviews of Indian colleges and universities from verified students: placements, faculty, infrastructure, hostel, administration and admissions.</p>
+    <h2>See how StudentReview works in 20 seconds</h2>
+    <video src="${HOME_VIDEO.src}" poster="${HOME_VIDEO.poster}" controls preload="none"></video>
+    <p>${escapeHtml(HOME_VIDEO.description)}</p>
     <h2>Explore college reviews by type</h2><ul>${types}</ul>
     <h2>Popular colleges</h2><ul>${popular}</ul><p><a href="/colleges">All colleges</a></p>
     ${guideItems ? `<h2>Guides for choosing a college</h2><ul>${guideItems}</ul>` : ''}
@@ -852,7 +878,7 @@ async function handleHome(request: Request, origin: string): Promise<Response> {
     title: homeSeo.title,
     description: homeSeo.description,
     canonical: `${origin}/`,
-    structuredData: [...homeStructuredData(origin), homeFaqStructuredData()],
+    structuredData: [...homeStructuredData(origin), homeVideoStructuredData(origin), homeFaqStructuredData()],
   });
   const guidesRes = await fetch(`${API_BASE}/guides`).catch(() => null);
   const guides = guidesRes && guidesRes.ok ? (((await guidesRes.json()) as { data: { slug: string; title: string; description: string }[] }).data ?? []) : [];

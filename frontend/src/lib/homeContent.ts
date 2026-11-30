@@ -69,6 +69,29 @@ const HOME_FAQS: { q: string; a: string }[] = [
   },
 ];
 
+const HOME_VIDEO = {
+  src: '/video/how-studentreview-works.mp4',
+  poster: '/video/how-studentreview-works-poster.jpg',
+  name: 'How StudentReview.in works',
+  description:
+    'A 20-second introduction to StudentReview.in: verified students review their colleges anonymously, and no college can edit or remove a review.',
+  uploadDate: '2026-11-30',
+  duration: 'PT21S',
+};
+
+function homeVideoStructuredData(origin: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: HOME_VIDEO.name,
+    description: HOME_VIDEO.description,
+    thumbnailUrl: `${origin}${HOME_VIDEO.poster}`,
+    contentUrl: `${origin}${HOME_VIDEO.src}`,
+    uploadDate: HOME_VIDEO.uploadDate,
+    duration: HOME_VIDEO.duration,
+  };
+}
+
 // ---- end homeContent ----
 
-export { HOME_COLLEGE_TYPES, HOME_FAQS, HOME_POPULAR_COLLEGES };
+export { HOME_COLLEGE_TYPES, HOME_FAQS, HOME_POPULAR_COLLEGES, HOME_VIDEO, homeVideoStructuredData };

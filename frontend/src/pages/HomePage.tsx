@@ -15,7 +15,7 @@ import { useHeroVisibilityStore } from '@/store/heroVisibilityStore';
 import { HEADER_HEIGHT_PX } from '@/components/SiteHeader';
 import { homeSeo, homeStructuredData } from '@/lib/seo/siteSeo';
 import { guidesApi } from '@/api/guides.api';
-import { HOME_COLLEGE_TYPES, HOME_FAQS, HOME_POPULAR_COLLEGES } from '@/lib/homeContent';
+import { HOME_COLLEGE_TYPES, HOME_FAQS, HOME_POPULAR_COLLEGES, HOME_VIDEO, homeVideoStructuredData } from '@/lib/homeContent';
 
 export function HomePage() {
   const statsQuery = useQuery({ queryKey: ['institutions', 'stats'], queryFn: institutionsApi.stats, staleTime: 5 * 60 * 1000 });
@@ -49,6 +49,7 @@ export function HomePage() {
   const origin = 'https://studentreview.in';
   const structuredData = [
     ...homeStructuredData(origin),
+    homeVideoStructuredData(origin),
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
@@ -134,6 +135,38 @@ export function HomePage() {
             </div>
           </>
         )}
+      </section>
+
+      <section className="border-t border-line px-4 py-10 sm:px-7">
+        <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,420px)_1fr]">
+          {/* preload="none": the poster shows until someone presses play, so
+              the video costs nothing for visitors who don't watch it. */}
+          <video
+            className="w-full rounded-xl border border-line shadow-sm"
+            src={HOME_VIDEO.src}
+            poster={HOME_VIDEO.poster}
+            controls
+            preload="none"
+            playsInline
+            aria-label={HOME_VIDEO.name}
+          />
+          <div>
+            <h2 className="mb-2 text-lg">See how StudentReview works in 20 seconds</h2>
+            <ul className="mb-5 space-y-2 text-[14px] text-sub">
+              <li>✓ Reviews come from students who verify with their college email or ID.</li>
+              <li>✓ Your name is never shown, not even to the college.</li>
+              <li>✓ No college can edit or remove a review. Colleges can only reply, in public.</li>
+            </ul>
+            <div className="flex flex-wrap gap-2">
+              <Link to="/write-review" className="btn btn-primary btn-sm">
+                Review your college
+              </Link>
+              <Link to="/colleges" className="btn btn-ghost btn-sm">
+                Browse colleges
+              </Link>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section className="border-t border-line px-4 py-10 sm:px-7">
