@@ -227,4 +227,115 @@ export const EDITORIAL_OVERVIEWS: Record<string, string> = {
   // Added 2026-11-27: high-impression page in Search Console without one.
   'Sri Ramachandra Institute of Higher Education and Research':
     'Sri Ramachandra Institute of Higher Education and Research in Porur, Chennai, is a deemed university that grew out of Sri Ramachandra Medical College, founded in 1985. It is best known for medicine and health sciences, with a large teaching hospital on campus, and also offers programmes in pharmacy, allied health, biomedical sciences, engineering and management. MBBS admission is through NEET (UG) counselling, while other programmes follow the university\x27s own process.',
+  // Added 2026-11-30: the remaining colleges without an overview (several now
+  // earn Search Console impressions). Same rules: public facts only, no fees,
+  // packages or rank positions.
+  "National Law University, Jodhpur":
+    "National Law University, Jodhpur, was established in 1999 by the Rajasthan legislature and is one of the National Law Universities. It offers five-year integrated undergraduate law programmes, an LLM and research degrees on its campus outside Jodhpur. Admission to its main programmes is through the Common Law Admission Test (CLAT).",
+  "Indian Institute of Technology Ropar":
+    "IIT Ropar was established in 2008 as one of the newer IITs and has its permanent campus on the banks of the Sutlej in Rupnagar, Punjab. It offers undergraduate, postgraduate and doctoral programmes in engineering and the sciences. Undergraduate admission is through JEE Advanced and JoSAA.",
+  "Indian Institute of Technology Jodhpur":
+    "IIT Jodhpur was established in 2008 and now operates from its permanent campus on the outskirts of Jodhpur, Rajasthan. It offers programmes in engineering, the sciences and related fields at undergraduate, postgraduate and doctoral levels. Undergraduate admission is through JEE Advanced and JoSAA.",
+  "Indian Institute of Technology Mandi":
+    "IIT Mandi was established in 2009 and has its campus in the Kamand valley near Mandi, Himachal Pradesh. It offers undergraduate, postgraduate and doctoral programmes in engineering and the sciences, and campus life is largely residential given its hill location. Undergraduate admission is through JEE Advanced and JoSAA.",
+  "Indian Institute of Technology Tirupati":
+    "IIT Tirupati was established in 2015 as one of the newer IITs, in Andhra Pradesh. It offers undergraduate, postgraduate and doctoral programmes in engineering and the sciences, and is still building out its permanent campus and programmes. Undergraduate admission is through JEE Advanced and JoSAA.",
+  "Indian Institute of Technology Palakkad":
+    "IIT Palakkad was established in 2015 in Kerala and is one of the newer IITs. It offers undergraduate, postgraduate and doctoral programmes in engineering and the sciences, and is still growing its programmes and campus. Undergraduate admission is through JEE Advanced and JoSAA.",
+  "Indian Institute of Technology Bhilai":
+    "IIT Bhilai was established in 2016 in Chhattisgarh and is one of the newer IITs, with its permanent campus near Bhilai in Durg district. It offers engineering and science programmes at undergraduate, postgraduate and doctoral levels. Undergraduate admission is through JEE Advanced and JoSAA.",
+  "Indian Institute of Technology Dharwad":
+    "IIT Dharwad was established in 2016 in Karnataka and is one of the newer IITs. It offers undergraduate, postgraduate and doctoral programmes in engineering and the sciences, and is still growing its programmes and campus. Undergraduate admission is through JEE Advanced and JoSAA.",
+  "Indian Institute of Technology Jammu":
+    "IIT Jammu was established in 2016 and has its permanent campus at Jagti, near Jammu. It is one of the newer IITs and offers undergraduate, postgraduate and doctoral programmes in engineering and the sciences. Undergraduate admission is through JEE Advanced and JoSAA.",
+  "Motilal Nehru National Institute of Technology Allahabad":
+    "Motilal Nehru National Institute of Technology (MNNIT) in Prayagraj began in 1961 as the Motilal Nehru Regional Engineering College and became a National Institute of Technology in 2002. It offers undergraduate, postgraduate and doctoral programmes in engineering, management and computer applications. Undergraduate admission is through JEE Main and JoSAA, with half the seats reserved for students from Uttar Pradesh under the NIT home-state quota.",
+  "Malaviya National Institute of Technology Jaipur":
+    "Malaviya National Institute of Technology (MNIT) Jaipur began in 1963 as the Malaviya Regional Engineering College and became a National Institute of Technology in 2002. It offers engineering, architecture and management programmes on its campus in Jaipur. Undergraduate admission is through JEE Main and JoSAA, with half the seats reserved for students from Rajasthan under the NIT home-state quota.",
+  "National Institute of Technology Patna":
+    "NIT Patna traces its history to the nineteenth century and was long known as the Bihar College of Engineering before becoming a National Institute of Technology in 2004. It offers engineering and architecture programmes from its campus on the banks of the Ganga in Patna. Undergraduate admission is through JEE Main and JoSAA, with half the seats reserved for students from Bihar under the NIT home-state quota.",
+  "ABV-Indian Institute of Information Technology and Management Gwalior":
+    "ABV-Indian Institute of Information Technology and Management (ABV-IIITM) Gwalior was set up in 1997 and is a centrally funded IIIT and an Institution of National Importance. It is known for programmes that combine information technology with management, alongside B.Tech, postgraduate and doctoral programmes. Undergraduate admission is through JEE Main and JoSAA.",
+  "National Institute of Technology Raipur":
+    "NIT Raipur began in 1956 as the Government College of Engineering and Technology, Raipur, and became a National Institute of Technology in 2005. It offers engineering, architecture and computer applications programmes in Chhattisgarh's capital. Undergraduate admission is through JEE Main and JoSAA, with half the seats reserved for students from Chhattisgarh under the NIT home-state quota.",
+  "Indian Institute of Information Technology Allahabad":
+    "IIIT Allahabad was established in 1999 and is a centrally funded IIIT and an Institution of National Importance, with its campus at Jhalwa in Prayagraj. It focuses on information technology, electronics and related fields at undergraduate, postgraduate and doctoral levels. Undergraduate admission is through JEE Main and JoSAA.",
+  "Indian Institute of Information Technology Guwahati":
+    "IIIT Guwahati was set up in 2013 as a public-private partnership (PPP) IIIT, by the central government, the Assam government and industry partners, and is an Institution of National Importance. It offers programmes in computer science, electronics and related fields from its campus near Guwahati. Undergraduate admission is through JEE Main and JoSAA.",
+  "Indian Institute of Engineering Science and Technology, Shibpur":
+    "The Indian Institute of Engineering Science and Technology (IIEST), Shibpur, traces its history to 1856 and was long known as Bengal Engineering College. It became IIEST and an Institution of National Importance in 2014, and its campus on the Hooghly in Howrah is one of the oldest engineering campuses in India. Undergraduate admission is through JEE Main and JoSAA.",
+  "COEP Technological University":
+    "COEP Technological University in Pune traces its history to 1854, making it one of the oldest engineering institutions in Asia; it was long known as the College of Engineering, Pune, and became a state technological university in 2022. It offers engineering and planning programmes on its campus by the Mula river. Undergraduate admission is through the Maharashtra state admission process using MHT CET or JEE Main scores.",
+  "Veermata Jijabai Technological Institute":
+    "Veermata Jijabai Technological Institute (VJTI) in Matunga, Mumbai, was founded in 1887 as the Victoria Jubilee Technical Institute. It is an autonomous institute affiliated to the University of Mumbai, offering engineering, technology and management programmes. Undergraduate admission is through the Maharashtra state admission process using MHT CET or JEE Main scores.",
+  "Indian Institute of Management Tiruchirappalli":
+    "IIM Tiruchirappalli was established in 2011 and has its permanent campus in Tiruchirappalli, Tamil Nadu. Its flagship programme is a two-year MBA, alongside executive and doctoral programmes. Admission to the MBA is through CAT scores followed by the institute's own selection process.",
+  "Indian Institute of Management Indore":
+    "IIM Indore was established in 1996 and has its campus on a hilltop at Rau, near Indore. Besides its two-year MBA, it is known for its five-year Integrated Programme in Management (IPM) for students straight after Class 12. MBA admission is through CAT, and IPM admission through IPMAT, each followed by the institute's own selection process.",
+  "Indian Institute of Management Shillong":
+    "IIM Shillong, formally the Rajiv Gandhi Indian Institute of Management, was established in 2007 in Meghalaya. Its flagship programme is a two-year MBA, alongside executive and doctoral programmes. Admission to the MBA is through CAT scores followed by the institute's own selection process.",
+  "Indian Institute of Management Rohtak":
+    "IIM Rohtak was established in 2010 in Haryana. Alongside its two-year MBA, it runs a five-year Integrated Programme in Management (IPM) for students after Class 12, as well as executive and doctoral programmes. MBA admission is through CAT, and IPM admission through the institute's own aptitude test, each followed by further selection.",
+  "Indian Institute of Management Nagpur":
+    "IIM Nagpur was established in 2015 and has its permanent campus in the MIHAN area of Nagpur, Maharashtra. Its flagship programme is a two-year MBA, alongside executive and doctoral programmes. Admission to the MBA is through CAT scores followed by the institute's own selection process.",
+  "Indian Institute of Management Kashipur":
+    "IIM Kashipur was established in 2011 in Uttarakhand. Its flagship programme is a two-year MBA, and it also offers an MBA in analytics, executive programmes and doctoral programmes. Admission to the MBA is through CAT scores followed by the institute's own selection process.",
+  "Seth G. S. Medical College and KEM Hospital":
+    "Seth Gordhandas Sunderdas Medical College and King Edward Memorial Hospital, founded in 1926 in Parel, Mumbai, is run by the Brihanmumbai Municipal Corporation. Its large public teaching hospital gives students extensive clinical exposure. MBBS admission is through NEET (UG) counselling.",
+  "Postgraduate Institute of Medical Education and Research, Chandigarh":
+    "The Postgraduate Institute of Medical Education and Research (PGIMER), Chandigarh, was established in 1962 and is an Institution of National Importance. As the name suggests, it focuses on postgraduate, super-speciality and doctoral medical training alongside a very large tertiary-care hospital. Admission to its MD and MS programmes is through the INI-CET entrance examination.",
+  "Madras Medical College":
+    "Madras Medical College in Chennai was founded in 1835 and is one of the oldest medical colleges in India. It is affiliated to the Tamil Nadu Dr. M.G.R. Medical University, and its students train at the Rajiv Gandhi Government General Hospital next door. MBBS admission is through NEET (UG) counselling.",
+  "National Institute of Mental Health and Neurosciences":
+    "The National Institute of Mental Health and Neurosciences (NIMHANS) in Bengaluru was formed in 1974 and was declared an Institution of National Importance in 2012. It focuses on mental health and the neurosciences, offering postgraduate, super-speciality, doctoral and allied programmes alongside its hospital. Admission routes differ by programme, so check its admissions page for the one you are interested in.",
+  "Gujarat National Law University":
+    "Gujarat National Law University (GNLU) in Gandhinagar was established in 2003 and is one of the National Law Universities. It offers five-year integrated undergraduate law programmes, an LLM and research degrees. Admission to its main programmes is through the Common Law Admission Test (CLAT).",
+  "Hidayatullah National Law University":
+    "Hidayatullah National Law University (HNLU) in Raipur, Chhattisgarh, was established in 2003 and is one of the National Law Universities. It offers the five-year integrated BA LLB (Hons) programme, an LLM and research degrees. Admission to its main programmes is through the Common Law Admission Test (CLAT).",
+  "National Law University Odisha":
+    "National Law University Odisha in Cuttack was established in 2009 and is one of the National Law Universities. It offers five-year integrated undergraduate law programmes, an LLM and research degrees. Admission to its main programmes is through the Common Law Admission Test (CLAT).",
+  "Faculty of Law, University of Delhi":
+    "The Faculty of Law of the University of Delhi was established in 1924 and is based on the university's North Campus. It runs its three-year LLB through three centres, the Campus Law Centre, Law Centre-I and Law Centre-II, alongside an LLM and research degrees. The admission route has changed in recent years, so check the current year's process on the university's website.",
+  "Savitribai Phule Pune University":
+    "Savitribai Phule Pune University was established in 1949 as the University of Poona and was renamed in 2014. Its large Ganeshkhind campus houses many university departments, and it affiliates a large number of colleges across Pune, Nashik and Ahmednagar. Admission depends on the programme and on whether you join a university department or an affiliated college.",
+  "Osmania University":
+    "Osmania University in Hyderabad was established in 1918 and is one of the oldest universities in southern India. Its campus is known for the landmark Arts College building, and the university runs its own colleges as well as affiliating a large number of colleges across Telangana. Admission depends on the programme and is mostly through Telangana state entrance tests or the university's own process.",
+  "National Institute of Technology Durgapur":
+    "NIT Durgapur began in 1960 as a Regional Engineering College and became a National Institute of Technology in 2003. It offers engineering, sciences and management programmes on its campus in Durgapur, West Bengal. Undergraduate admission is through JEE Main and JoSAA, with half the seats reserved for students from West Bengal under the NIT home-state quota.",
+  "National Institute of Technology Kurukshetra":
+    "NIT Kurukshetra began in 1963 as a Regional Engineering College and became a National Institute of Technology in 2002. It offers undergraduate, postgraduate and doctoral programmes in engineering and related fields in Kurukshetra, Haryana. Undergraduate admission is through JEE Main and JoSAA, with half the seats reserved for students from Haryana under the NIT home-state quota.",
+  "Indian Institute of Technology Gandhinagar":
+    "IIT Gandhinagar was established in 2008 and has its permanent campus at Palaj, on the banks of the Sabarmati near Gandhinagar, Gujarat. It offers undergraduate, postgraduate and doctoral programmes in engineering, the sciences and the humanities. Undergraduate admission is through JEE Advanced and JoSAA.",
+  "Indian Institute of Technology Goa":
+    "IIT Goa was established in 2016 and is one of the newer IITs, operating from a temporary campus at Farmagudi, Ponda, while its permanent campus is developed. It offers engineering and science programmes at undergraduate, postgraduate and doctoral levels. Undergraduate admission is through JEE Advanced and JoSAA.",
+  "Sardar Vallabhbhai National Institute of Technology, Surat":
+    "Sardar Vallabhbhai National Institute of Technology (SVNIT) in Surat began in 1961 as a Regional Engineering College and became a National Institute of Technology in 2002. It offers undergraduate, postgraduate and doctoral programmes in engineering and the sciences. Undergraduate admission is through JEE Main and JoSAA, with half the seats reserved for students from Gujarat under the NIT home-state quota.",
+  "Visvesvaraya National Institute of Technology Nagpur":
+    "Visvesvaraya National Institute of Technology (VNIT) Nagpur began in 1960 as the Visvesvaraya Regional College of Engineering and became a National Institute of Technology in 2002. It offers engineering and architecture programmes on its campus in Nagpur, Maharashtra. Undergraduate admission is through JEE Main and JoSAA, with half the seats reserved for students from Maharashtra under the NIT home-state quota.",
+  "National Institute of Technology Silchar":
+    "NIT Silchar began in 1967 as a Regional Engineering College and became a National Institute of Technology in 2002. It offers undergraduate, postgraduate and doctoral programmes in engineering, sciences and management on its campus in Silchar, Assam. Undergraduate admission is through JEE Main and JoSAA, with half the seats reserved for students from Assam under the NIT home-state quota.",
+  "National Institute of Technology Hamirpur":
+    "NIT Hamirpur began in 1986 as a Regional Engineering College and became a National Institute of Technology in 2002. It offers engineering and architecture programmes on its campus in the hills of Hamirpur, Himachal Pradesh. Undergraduate admission is through JEE Main and JoSAA, with half the seats reserved for students from Himachal Pradesh under the NIT home-state quota.",
+  "Indian Institute of Management Udaipur":
+    "IIM Udaipur was established in 2011 and has its permanent campus in Balicha, Udaipur, Rajasthan. Its flagship programme is a two-year MBA, alongside a one-year MBA for experienced candidates and doctoral programmes. Admission to the two-year MBA is through CAT scores followed by the institute's own selection process.",
+  "Indian Institute of Management Ranchi":
+    "IIM Ranchi was established in 2010 in Jharkhand. Alongside its two-year MBA and an MBA in human resource management, it runs a five-year Integrated Programme in Management (IPM) for students after Class 12. MBA admission is through CAT, and IPM admission through IPMAT, each followed by the institute's own selection process.",
+  "Indian Institute of Management Visakhapatnam":
+    "IIM Visakhapatnam was established in 2015 in Andhra Pradesh. Its flagship programme is a two-year MBA, alongside executive and doctoral programmes. Admission to the MBA is through CAT scores followed by the institute's own selection process.",
+  "Indian Institute of Management Amritsar":
+    "IIM Amritsar was established in 2015 in Punjab. Its flagship programme is a two-year MBA, alongside specialised MBA programmes and doctoral programmes. Admission to the MBA is through CAT scores followed by the institute's own selection process.",
+  "Indian School of Business":
+    "The Indian School of Business (ISB) was founded in 2001 and has campuses in Hyderabad and Mohali. It is best known for its one-year Post Graduate Programme in Management (PGP) for candidates with work experience, alongside executive and doctoral programmes. Admission to the PGP is through GMAT or GRE scores, the application and an interview.",
+  "All India Institute of Medical Sciences, Bhubaneswar":
+    "AIIMS Bhubaneswar was established in 2012 as one of the newer All India Institutes of Medical Sciences and is an Institution of National Importance. It offers MBBS, nursing, postgraduate and super-speciality programmes alongside its teaching hospital in Odisha. MBBS admission is through NEET (UG) counselling.",
+  "All India Institute of Medical Sciences, Rishikesh":
+    "AIIMS Rishikesh was established in 2012 as one of the newer All India Institutes of Medical Sciences and is an Institution of National Importance. It offers MBBS, nursing, postgraduate and super-speciality programmes alongside its teaching hospital in Uttarakhand. MBBS admission is through NEET (UG) counselling.",
+  "St. John's Medical College":
+    "St. John's Medical College in Bengaluru was founded in 1963 by the Catholic Bishops' Conference of India and is affiliated to the Rajiv Gandhi University of Health Sciences. Its campus in Koramangala includes St. John's Medical College Hospital, where students train. MBBS admission is through NEET (UG) counselling.",
+  "National Law Institute University":
+    "National Law Institute University (NLIU) in Bhopal was established in 1997 and is one of the National Law Universities. It offers five-year integrated undergraduate law programmes, an LLM and research degrees. Admission to its main programmes is through the Common Law Admission Test (CLAT).",
+  "Rajiv Gandhi National University of Law":
+    "Rajiv Gandhi National University of Law (RGNUL) in Patiala, Punjab, was established in 2006 and is one of the National Law Universities. It offers the five-year integrated BA LLB (Hons) programme, an LLM and research degrees. Admission to its main programmes is through the Common Law Admission Test (CLAT).",
+  "Pondicherry University":
+    "Pondicherry University is a central university established in 1985, with its main campus at Kalapet on the coast near Puducherry. It offers a wide range of postgraduate and research programmes in the sciences, humanities and management, and affiliates colleges in Puducherry. Admission to most programmes is through CUET.",
 };
