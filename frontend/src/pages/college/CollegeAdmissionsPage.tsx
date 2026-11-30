@@ -1,7 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import { Badge } from '@/components/Badge';
-import { EmptyState } from '@/components/LoadingSkeleton';
 import { collegeSeoMeta } from '@/lib/seo/collegeSeo';
+import { admissionGuide } from '@/lib/collegeFacts';
 import { useCollegeContext } from './CollegeLayout';
 
 function formatInr(amount?: number | null): string | null {
@@ -12,8 +12,9 @@ function formatInr(amount?: number | null): string | null {
 export function CollegeAdmissionsPage() {
   const inst = useCollegeContext();
   const coursesWithFees = inst.courses.filter((c) => c.feePerYearInr || c.totalFeeInr);
-  const hasNothing =
-    !inst.admissionProcess && inst.entranceExams.length === 0 && coursesWithFees.length === 0 && inst.admissionCutoffs.length === 0;
+  const guide = admissionGuide(inst);
+  // Seed placeholder text adds nothing beyond the guide above it.
+  const admissionProcess = inst.admissionProcess && !/as per the admission policy/i.test(inst.admissionProcess) ? inst.admissionProcess : null;
 
   const seoMeta = collegeSeoMeta(inst, 'admissions');
   const seoTags = (
@@ -24,26 +25,26 @@ export function CollegeAdmissionsPage() {
     </Helmet>
   );
 
-  if (hasNothing) {
-    return (
-      <>
-        {seoTags}
-        <EmptyState
-          icon="🎓"
-          title="Admission details aren't available yet"
-          description="The admission process, entrance exams, fees and cutoff ranks for this college will appear here once added."
-        />
-      </>
-    );
-  }
-
   return (
     <div className="flex flex-col gap-4">
       {seoTags}
-      {inst.admissionProcess && (
+      <div className="card">
+        <h2 className="mb-1.5 text-sm font-semibold">How admission works at {inst.name}</h2>
+        <p className="mb-2.5 text-[13.5px] leading-relaxed text-sub">{guide.intro}</p>
+        <ol className="list-decimal space-y-1.5 pl-5 text-[13.5px] leading-relaxed text-sub">
+          {guide.steps.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ol>
+        {guide.note && <p className="mt-2.5 text-[12.5px] text-sub">{guide.note}</p>}
+        <p className="mt-2.5 border-t border-line pt-2 text-[11px] text-sub">
+          Dates, eligibility and seat details change every year. Always confirm on the official website and the counselling portal.
+        </p>
+      </div>
+      {admissionProcess && (
         <div className="card">
           <h4 className="mb-2.5 text-sm">Admission process</h4>
-          <p className="text-[13.5px] leading-relaxed text-sub">{inst.admissionProcess}</p>
+          <p className="text-[13.5px] leading-relaxed text-sub">{admissionProcess}</p>
         </div>
       )}
 

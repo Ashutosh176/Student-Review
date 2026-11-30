@@ -271,6 +271,244 @@ function collegeStructuredData(inst: InstitutionDetail, origin: string) {
   ];
 }
 
+// ---- src/lib/collegeFacts.ts (inlined; collegeFacts.test.ts keeps them identical) ----
+
+// ---- collegeFacts (shared with middleware.ts) ----
+
+type FactsInstitution = Pick<
+  InstitutionDetail,
+  'name' | 'slug' | 'type' | 'establishedYear' | 'website' | 'entranceExams' | 'courses' | 'locations' | 'summary'
+>;
+
+const TYPE_LABELS: Record<string, string> = {
+  IIT: 'Indian Institute of Technology (Institution of National Importance)',
+  NIT: 'National Institute of Technology (Institution of National Importance)',
+  IIIT: 'Indian Institute of Information Technology',
+  PRIVATE_UNIVERSITY: 'Private university',
+  STATE_UNIVERSITY: 'State university',
+  DEEMED_UNIVERSITY: 'Deemed university',
+  ENGINEERING_COLLEGE: 'Engineering college',
+  MANAGEMENT_INSTITUTE: 'Management institute',
+  MEDICAL_COLLEGE: 'Medical college',
+  LAW_SCHOOL: 'Law school',
+  ARTS_SCIENCE_COLLEGE: 'Arts, science and commerce college',
+  OTHER: 'Institute',
+};
+
+// Our stored type doubles as a listing category (LPU sits under engineering,
+// Osmania under arts and science), so read the name before labelling a
+// university or a group of colleges as something narrower.
+function institutionTypeLabel(type: string, name = ''): string {
+  const isUniversityType = /UNIVERSITY/.test(type);
+  if (!isUniversityType && !/^faculty of/i.test(name) && /universit|vidyapeeth/i.test(name)) return 'University';
+  if (isUniversityType && /group of colleges/i.test(name)) return 'Group of colleges';
+  return TYPE_LABELS[type] ?? 'Institute';
+}
+
+// Some seed rows hold a placeholder ("University / state-level entrance tests
+// and merit") rather than real exam names.
+function realEntranceExams(inst: Pick<FactsInstitution, 'entranceExams'>): string[] {
+  return inst.entranceExams.filter((e) => !/\/|\bmerit\b|as per/i.test(e));
+}
+
+const LEVEL_LABELS: Record<string, string> = { UG: 'undergraduate', PG: 'postgraduate', DOCTORATE: 'doctoral', DIPLOMA: 'diploma' };
+
+function programmeLevels(inst: Pick<FactsInstitution, 'courses'>): string[] {
+  const order = ['UG', 'PG', 'DOCTORATE', 'DIPLOMA'];
+  const levels = new Set(inst.courses.map((c) => c.level));
+  return order.filter((l) => levels.has(l)).map((l) => LEVEL_LABELS[l]);
+}
+
+function joinList(items: string[]): string {
+  if (items.length <= 1) return items.join('');
+  return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+}
+
+function collegeHighlights(inst: FactsInstitution): { label: string; value: string }[] {
+  const loc = inst.locations[0];
+  const exams = realEntranceExams(inst);
+  const levels = programmeLevels(inst);
+  const rows: { label: string; value: string }[] = [];
+  if (inst.establishedYear) rows.push({ label: 'Established', value: String(inst.establishedYear) });
+  rows.push({ label: 'Type', value: institutionTypeLabel(inst.type, inst.name) });
+  if (loc) rows.push({ label: 'Location', value: `${loc.city}, ${loc.state}` });
+  if (exams.length > 0) rows.push({ label: 'Entrance exams', value: exams.join(', ') });
+  if (inst.courses.length > 0) {
+    rows.push({
+      label: 'Programmes listed',
+      value: `${inst.courses.length} (${levels.join(', ')})`,
+    });
+  }
+  rows.push({
+    label: 'Student reviews',
+    value:
+      inst.summary.reviewCount > 0
+        ? `${inst.summary.reviewCount} (${inst.summary.verifiedCount} verified)`
+        : 'None yet',
+  });
+  if (inst.website) rows.push({ label: 'Official website', value: inst.website.replace(/^https?:\/\//, '').replace(/\/$/, '') });
+  return rows;
+}
+
+interface AdmissionGuide {
+  intro: string;
+  steps: string[];
+  note?: string;
+}
+
+// Institutes that only run postgraduate medical programmes.
+const PG_ONLY_MEDICAL = new Set([
+  'postgraduate-institute-of-medical-education-and-research-chandigarh',
+  'national-institute-of-mental-health-and-neurosciences',
+]);
+
+function admissionGuide(inst: FactsInstitution): AdmissionGuide {
+  const exams = realEntranceExams(inst);
+  const examLine = exams.length > 0 ? ` ${inst.name} lists: ${exams.join(', ')}.` : '';
+  switch (inst.type) {
+    case 'IIT':
+      return {
+        intro: `Undergraduate (B.Tech, BS and B.Arch) admission to ${inst.name} works the same way as at every IIT:`,
+        steps: [
+          'Pass Class 12 (or equivalent) with physics, chemistry and mathematics, and meet that year\'s IIT eligibility criteria.',
+          'Take JEE Main. The top candidates in JEE Main become eligible for JEE Advanced.',
+          'Take JEE Advanced. Your JEE Advanced category rank decides which IIT programmes you can get.',
+          'Register for JoSAA counselling, fill your choices of institutes and branches in order of preference, and lock them.',
+          'Seats are allotted over several rounds. After each allotment you choose freeze, float or slide, pay the seat acceptance fee and upload documents.',
+          'Report to the institute for document verification and registration.',
+        ],
+        note: 'Postgraduate admission is different: M.Tech is mainly through GATE, M.Sc through IIT JAM, MBA (where offered) through CAT, and PhD through the institute\'s own process.',
+      };
+    case 'NIT':
+      return {
+        intro: `Undergraduate (B.Tech and B.Arch) admission to ${inst.name} works the same way as at every NIT:`,
+        steps: [
+          'Pass Class 12 (or equivalent) with the required subjects and marks.',
+          'Take JEE Main. NIT seats are allotted on JEE Main ranks.',
+          'Register for JoSAA counselling and fill your choices of institutes and branches in order of preference. Half the seats at each NIT are reserved for students from its home state, so your home-state rank matters.',
+          'Seats are allotted over several rounds; accept a seat (freeze, float or slide) and pay the seat acceptance fee.',
+          'Seats left vacant after JoSAA are filled through CSAB special rounds.',
+          'Report to the institute for document verification and registration.',
+        ],
+        note: 'Postgraduate admission is different: M.Tech mainly through GATE and CCMT counselling, MCA through NIMCET, and PhD through the institute\'s own process.',
+      };
+    case 'IIIT':
+      return {
+        intro: `Most IIITs admit B.Tech students exactly like the NITs, but a few run their own admissions.${examLine}`,
+        steps: [
+          'Pass Class 12 (or equivalent) with the required subjects and marks.',
+          'For most IIITs: take JEE Main, then register for JoSAA counselling and fill your choices.',
+          'Some IIITs (such as IIIT Hyderabad, IIIT-Delhi and IIIT Bangalore) use their own process or state counselling instead, so check this institute\'s admissions page.',
+          'Accept the allotted seat, pay the acceptance fee and complete document verification.',
+        ],
+      };
+    case 'MANAGEMENT_INSTITUTE':
+      return {
+        intro: `Admission to the flagship MBA or PGDM at a management institute like ${inst.name} usually works like this:${examLine}`,
+        steps: [
+          'Hold a bachelor\'s degree with the minimum marks the institute asks for. Final-year students can usually apply.',
+          'Take an accepted entrance test: CAT for the IIMs, and CAT, XAT, GMAT or other tests for many other institutes.',
+          'The institute shortlists candidates using the test score, academic record and, often, work experience and diversity.',
+          'Shortlisted candidates take a written ability test, group discussion and/or personal interview.',
+          'The final merit list combines these. Accept the offer and pay the acceptance fee by the deadline.',
+        ],
+        note: 'Some institutes also run five-year integrated programmes after Class 12, or one-year programmes for experienced professionals, with separate admission routes.',
+      };
+    case 'MEDICAL_COLLEGE':
+      if (PG_ONLY_MEDICAL.has(inst.slug)) {
+        return {
+          intro: `${inst.name} focuses on postgraduate and super-speciality medical training.`,
+          steps: [
+            'Hold an MBBS (or the relevant qualifying degree) and complete the compulsory internship.',
+            'Take INI-CET, the entrance test used by Institutes of National Importance for MD, MS and similar programmes.',
+            'Register for the INI-CET counselling, fill your choices and accept an allotted seat.',
+            'Report to the institute with your documents.',
+          ],
+          note: 'Super-speciality, nursing and allied programmes have their own admission routes; check the institute\'s admissions page.',
+        };
+      }
+      return {
+        intro: `MBBS admission to ${inst.name} is through NEET (UG), like every medical college in India:`,
+        steps: [
+          'Pass Class 12 with physics, chemistry, biology and English, with the minimum marks required.',
+          'Take NEET (UG) and qualify.',
+          'Register for counselling. The Medical Counselling Committee (MCC) fills the All India Quota seats in government colleges and seats at central institutions such as AIIMS; state counselling authorities fill the state-quota seats.',
+          'Fill your choices, take part in the allotment rounds and accept a seat.',
+          'Report to the college with your documents and pay the fee.',
+        ],
+        note: 'Postgraduate admission (MD, MS) is through NEET PG, or INI-CET for institutes such as AIIMS and PGIMER.',
+      };
+    case 'LAW_SCHOOL':
+      return {
+        intro: `Law admission in India depends on the programme and the type of law school.${examLine}`,
+        steps: [
+          'For five-year integrated programmes (BA LLB, BBA LLB and similar), pass Class 12; for the three-year LLB, hold a bachelor\'s degree.',
+          'Take the accepted entrance test: CLAT for most National Law Universities, AILET for NLU Delhi, and their own tests or CLAT/LSAT scores for many other law schools.',
+          'Register for counselling or apply directly, listing your preferred universities and programmes.',
+          'Accept the allotted seat, pay the fee and complete document verification.',
+        ],
+        note: 'LLM admission at the National Law Universities is through CLAT PG.',
+      };
+    default:
+      return {
+        intro: `Admission routes at ${inst.name} depend on the programme.${examLine}`,
+        steps: [
+          'Check the eligibility for your programme on the official website: qualifying exam, subjects and minimum marks.',
+          exams.length > 0
+            ? `Take the entrance exam used for your programme (${exams.join(', ')}). Some programmes admit on Class 12 or graduation marks instead.`
+            : 'Some programmes need an entrance test (national, state or the institution\'s own), while others admit on Class 12 or graduation marks.',
+          'Apply directly to the institution or register for the relevant counselling (state counselling is common for government and affiliated colleges).',
+          'Seats are offered through a merit list or counselling rounds. Accept the seat, pay the fee and complete document verification.',
+        ],
+      };
+  }
+}
+
+function collegeFaqs(inst: FactsInstitution): { q: string; a: string }[] {
+  const loc = inst.locations[0];
+  const exams = realEntranceExams(inst);
+  const faqs: { q: string; a: string }[] = [];
+  if (loc) {
+    faqs.push({
+      q: `Where is ${inst.name} located?`,
+      a: `${inst.name} is in ${loc.city}, ${loc.state}.${inst.website ? ` Its official website is ${inst.website.replace(/^https?:\/\//, '').replace(/\/$/, '')}.` : ''}`,
+    });
+  }
+  if (inst.establishedYear) {
+    faqs.push({ q: `When was ${inst.name} established?`, a: `${inst.name} was established in ${inst.establishedYear}.` });
+  }
+  faqs.push({ q: `What type of institution is ${inst.name}?`, a: `${inst.name} is listed on StudentReview as: ${institutionTypeLabel(inst.type, inst.name)}.` });
+  if (exams.length > 0) {
+    faqs.push({
+      q: `Which entrance exams does ${inst.name} accept?`,
+      a: `${inst.name} lists ${joinList(exams)}. The exam you need depends on the programme, so check the admissions page for your course.`,
+    });
+  }
+  if (inst.courses.length > 0) {
+    const names = inst.courses.slice(0, 5).map((c) => c.name);
+    const more = inst.courses.length > 5 ? `, and ${inst.courses.length - 5} more` : '';
+    faqs.push({
+      q: `What courses does ${inst.name} offer?`,
+      a: `Programmes listed on StudentReview include ${joinList(names)}${more}. See the Courses tab for the full list.`,
+    });
+  }
+  const overall = inst.summary.ratings.find((r) => r.category === 'OVERALL');
+  faqs.push({
+    q: `Is ${inst.name} good?`,
+    a:
+      inst.summary.reviewCount > 0 && overall
+        ? `${inst.summary.reviewCount} student${inst.summary.reviewCount === 1 ? ' has' : 's have'} reviewed ${inst.name} on StudentReview, rating it ${overall.average.toFixed(1)} out of 5 overall. Read their reviews for placements, faculty, hostel and campus life, and compare the branch-wise placement report for your programme.`
+        : `No student has reviewed ${inst.name} on StudentReview yet. Whether it is a good choice depends on your programme: check that it is approved by the relevant regulator, read the branch-wise placement report including the median, look at the faculty and the full cost, and ask current students about teaching, hostels and the administration.`,
+  });
+  faqs.push({
+    q: `Are the reviews of ${inst.name} on StudentReview genuine?`,
+    a: `Student experience reviews come only from people who have verified that they study or studied at the college, with a college email or ID. Names are never shown, and colleges cannot edit or remove reviews; they can only reply publicly.`,
+  });
+  return faqs;
+}
+
+// ---- end collegeFacts ----
+
 // ---- src/lib/seo/collegeContent.ts (inlined) ----
 
 // Labelled exactly as on the page: team-written, never presented as a review.
@@ -283,7 +521,35 @@ function editorialOverviewHtml(inst: InstitutionDetail): string {
   return `<h2>Editor's overview</h2>${paragraphs}<p><em>Written by the StudentReview team from publicly available information. Not a student review.</em></p>`;
 }
 
-function collegeContentHtml(inst: InstitutionDetail, reviews: PublicReview[]): string {
+function highlightsHtml(inst: InstitutionDetail): string {
+  const rows = collegeHighlights(inst)
+    .map((h) => `<tr><th scope="row">${escapeHtml(h.label)}</th><td>${escapeHtml(h.value)}</td></tr>`)
+    .join('');
+  return `<h2>${escapeHtml(inst.name)} highlights</h2><table>${rows}</table>`;
+}
+
+function admissionGuideHtml(inst: InstitutionDetail): string {
+  const g = admissionGuide(inst);
+  const steps = g.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join('');
+  return `<h2>How admission works at ${escapeHtml(inst.name)}</h2><p>${escapeHtml(g.intro)}</p><ol>${steps}</ol>${g.note ? `<p>${escapeHtml(g.note)}</p>` : ''}`;
+}
+
+function faqsHtml(inst: InstitutionDetail): string {
+  const items = collegeFaqs(inst)
+    .map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`)
+    .join('');
+  return `<h2>Frequently asked questions about ${escapeHtml(inst.name)}</h2>${items}`;
+}
+
+function faqStructuredData(inst: InstitutionDetail) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: collegeFaqs(inst).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  };
+}
+
+function collegeContentHtml(inst: InstitutionDetail, reviews: PublicReview[], tab: CollegeTab = 'overview'): string {
   const overall = overallRating(inst);
   const location = inst.locations[0];
 
@@ -302,11 +568,14 @@ function collegeContentHtml(inst: InstitutionDetail, reviews: PublicReview[]): s
   return `
     <h1>${escapeHtml(inst.name)}${collegeShortName(inst) ? ` (${escapeHtml(collegeShortName(inst) ?? '')})` : ''} — Student Reviews & Ratings</h1>
     ${location ? `<p>${escapeHtml(location.city)}, ${escapeHtml(location.state)}</p>` : ''}
-    ${inst.description ? `<p>${escapeHtml(inst.description)}</p>` : ''}
+    ${inst.description && !(inst.editorialOverview && /is a well-known institution located in/i.test(inst.description)) ? `<p>${escapeHtml(inst.description)}</p>` : ''}
     ${editorialOverviewHtml(inst)}
+    ${highlightsHtml(inst)}
+    ${tab === 'admissions' ? admissionGuideHtml(inst) : ''}
     <p>${overall ? `Rated ${overall.average.toFixed(1)}/5` : 'Not yet rated'} based on ${inst.summary.reviewCount.toLocaleString('en-IN')} student reviews (${inst.summary.verifiedCount.toLocaleString('en-IN')} verified).</p>
     <h2>Student Reviews</h2>
     ${reviewsHtml || '<p>No reviews yet — be the first to share your experience.</p>'}
+    ${tab === 'overview' ? faqsHtml(inst) : ''}
   `;
 }
 
@@ -480,9 +749,9 @@ async function handleCollege(request: Request, origin: string, slug: string, tab
     title: seo.title,
     description: seo.description,
     canonical: `${origin}${seo.path}`,
-    structuredData: collegeStructuredData(inst, origin),
+    structuredData: tab === 'overview' ? [...collegeStructuredData(inst, origin), faqStructuredData(inst)] : collegeStructuredData(inst, origin),
   });
-  return botResponse(injectRootContent(html, collegeContentHtml(inst, reviews)));
+  return botResponse(injectRootContent(html, collegeContentHtml(inst, reviews, tab)));
 }
 
 async function handleHome(request: Request, origin: string): Promise<Response> {
