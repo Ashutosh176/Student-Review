@@ -44,10 +44,19 @@ function defaultQuota(rows: CutoffRow[]): string {
   return ['AI', 'OS', 'HS', 'GO', 'JK', 'LA'].find((q) => present.has(q)) ?? rows[0]?.quota ?? 'AI';
 }
 
+// B.Arch and B.Plan seats are allotted on JEE Main Paper 2 ranks, a separate
+// list, so they are listed after the B.Tech-style programmes.
+function isPaper2Programme(name: string): boolean {
+  return /^B.(Arch|Plan) /.test(name);
+}
+
 function filterCutoffs(rows: CutoffRow[], category: string, gender: string, quota: string): CutoffRow[] {
   return rows
     .filter((r) => r.category === category && r.gender === gender && r.quota === quota)
-    .sort((a, b) => (a.closingRank ?? 0) - (b.closingRank ?? 0));
+    .sort(
+      (a, b) =>
+        Number(isPaper2Programme(a.course.name)) - Number(isPaper2Programme(b.course.name)) || (a.closingRank ?? 0) - (b.closingRank ?? 0),
+    );
 }
 
 const TYPE_LABELS: Record<string, string> = {
@@ -279,5 +288,5 @@ function collegeFaqs(inst: FactsInstitution): { q: string; a: string }[] {
 
 // ---- end collegeFacts ----
 
-export { QUOTA_LABELS, admissionGuide, collegeFaqs, collegeHighlights, defaultQuota, filterCutoffs, institutionTypeLabel, josaaCutoffs, realEntranceExams };
+export { QUOTA_LABELS, admissionGuide, collegeFaqs, collegeHighlights, defaultQuota, filterCutoffs, institutionTypeLabel, isPaper2Programme, josaaCutoffs, realEntranceExams };
 export type { AdmissionGuide };

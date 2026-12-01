@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { InstitutionDetail } from '@/types';
-import { QUOTA_LABELS, defaultQuota, filterCutoffs, josaaCutoffs } from '@/lib/collegeFacts';
+import { QUOTA_LABELS, defaultQuota, filterCutoffs, isPaper2Programme, josaaCutoffs } from '@/lib/collegeFacts';
 
 const CATEGORY_ORDER = ['OPEN', 'EWS', 'OBC-NCL', 'SC', 'ST', 'OPEN (PwD)', 'EWS (PwD)', 'OBC-NCL (PwD)', 'SC (PwD)', 'ST (PwD)'];
 const GENDER_LABELS: Record<string, string> = {
@@ -92,7 +92,10 @@ export function CutoffExplorer({ inst }: { inst: InstitutionDetail }) {
             <tbody>
               {rows.map((r) => (
                 <tr key={r.id} className="border-b border-line last:border-0">
-                  <td className="px-4 py-2">{r.course.name}</td>
+                  <td className="px-4 py-2">
+                    {r.course.name}
+                    {isPaper2Programme(r.course.name) && <span className="ml-1.5 text-[11px] text-sub">(JEE Main Paper 2 rank)</span>}
+                  </td>
                   <td className="px-4 py-2 text-right tabular-nums">{r.openingRank?.toLocaleString('en-IN') ?? '—'}</td>
                   <td className="px-4 py-2 text-right font-semibold tabular-nums">{r.closingRank?.toLocaleString('en-IN') ?? '—'}</td>
                 </tr>

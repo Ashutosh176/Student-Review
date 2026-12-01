@@ -315,10 +315,19 @@ function defaultQuota(rows: CutoffRow[]): string {
   return ['AI', 'OS', 'HS', 'GO', 'JK', 'LA'].find((q) => present.has(q)) ?? rows[0]?.quota ?? 'AI';
 }
 
+// B.Arch and B.Plan seats are allotted on JEE Main Paper 2 ranks, a separate
+// list, so they are listed after the B.Tech-style programmes.
+function isPaper2Programme(name: string): boolean {
+  return /^B.(Arch|Plan) /.test(name);
+}
+
 function filterCutoffs(rows: CutoffRow[], category: string, gender: string, quota: string): CutoffRow[] {
   return rows
     .filter((r) => r.category === category && r.gender === gender && r.quota === quota)
-    .sort((a, b) => (a.closingRank ?? 0) - (b.closingRank ?? 0));
+    .sort(
+      (a, b) =>
+        Number(isPaper2Programme(a.course.name)) - Number(isPaper2Programme(b.course.name)) || (a.closingRank ?? 0) - (b.closingRank ?? 0),
+    );
 }
 
 const TYPE_LABELS: Record<string, string> = {
@@ -580,7 +589,7 @@ function cutoffsHtml(inst: InstitutionDetail): string {
   if (!j) return '';
   const quota = defaultQuota(j.rows);
   const rows = filterCutoffs(j.rows, 'OPEN', 'Gender-Neutral', quota)
-    .map((c) => `<tr><td>${escapeHtml(c.course.name)}</td><td>${c.openingRank ?? ''}</td><td>${c.closingRank ?? ''}</td></tr>`)
+    .map((c) => `<tr><td>${escapeHtml(c.course.name)}${isPaper2Programme(c.course.name) ? ' (JEE Main Paper 2 rank)' : ''}</td><td>${c.openingRank ?? ''}</td><td>${c.closingRank ?? ''}</td></tr>`)
     .join('');
   if (!rows) return '';
   return `<h2>${escapeHtml(inst.name)} cutoff ${j.year}: JoSAA closing ranks</h2>
