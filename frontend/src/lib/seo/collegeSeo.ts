@@ -126,12 +126,20 @@ function tabSeoMeta(inst: InstitutionDetail, tab: CollegeTab): CollegeSeoMeta {
         path: `${base}/placements`,
       };
     }
-    case 'admissions':
-      return {
-        title: `${inst.name} Admissions — Process, Cutoffs & Fees — StudentReview`,
-        description: `Admission process, entrance exams, course fees and cutoff ranks for ${inst.name}, plus real applicant experiences from StudentReview.`,
-        path: `${base}/admissions`,
-      };
+    case 'admissions': {
+      const josaaYear = inst.admissionCutoffs.filter((c) => c.quota).reduce((y, c) => Math.max(y, c.year), 0);
+      return josaaYear
+        ? {
+            title: `${collegeSearchName(inst)} Cutoff ${josaaYear}: JoSAA Closing Ranks & Admission — StudentReview`,
+            description: `Official JoSAA ${josaaYear} opening and closing ranks for every programme at ${inst.name}, by category, quota and gender, plus how admission works.`,
+            path: `${base}/admissions`,
+          }
+        : {
+            title: `${inst.name} Admissions — Process, Cutoffs & Fees — StudentReview`,
+            description: `Admission process, entrance exams, course fees and cutoff ranks for ${inst.name}, plus real applicant experiences from StudentReview.`,
+            path: `${base}/admissions`,
+          };
+    }
     case 'courses':
       return {
         title: `${inst.name} Courses & Programs — StudentReview`,

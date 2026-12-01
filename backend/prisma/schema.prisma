@@ -522,6 +522,12 @@ model AdmissionCutoff {
   openingRank   Int?
   closingRank   Int?
   percentile    Float?
+  // JoSAA-style detail (null for other exams): AI = All India, HS = Home State,
+  // OS = Other State (plus GO, JK, LA); gender pool; counselling round.
+  quota         String?
+  gender        String?
+  round         Int?
+  source        String?
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 

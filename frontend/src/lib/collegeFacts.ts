@@ -17,6 +17,39 @@ type FactsInstitution = Pick<
   'name' | 'slug' | 'type' | 'establishedYear' | 'website' | 'entranceExams' | 'courses' | 'locations' | 'summary'
 >;
 
+type CutoffRow = InstitutionDetail['admissionCutoffs'][number];
+
+const QUOTA_LABELS: Record<string, string> = {
+  AI: 'All India',
+  HS: 'Home State',
+  OS: 'Other State',
+  GO: 'Goa',
+  JK: 'Jammu & Kashmir',
+  LA: 'Ladakh',
+};
+
+// JoSAA cutoffs (those carrying a quota), newest year and its latest round.
+function josaaCutoffs(inst: Pick<InstitutionDetail, 'admissionCutoffs'>): { rows: CutoffRow[]; year: number; round: number | null; exam: string } | null {
+  const rows = inst.admissionCutoffs.filter((c) => c.quota && c.closingRank);
+  if (rows.length === 0) return null;
+  const year = Math.max(...rows.map((c) => c.year));
+  const ofYear = rows.filter((c) => c.year === year);
+  const round = Math.max(...ofYear.map((c) => c.round ?? 0));
+  const latest = ofYear.filter((c) => (c.round ?? 0) === round);
+  return { rows: latest, year, round: round || null, exam: latest[0].examName };
+}
+
+function defaultQuota(rows: CutoffRow[]): string {
+  const present = new Set(rows.map((r) => r.quota));
+  return ['AI', 'OS', 'HS', 'GO', 'JK', 'LA'].find((q) => present.has(q)) ?? rows[0]?.quota ?? 'AI';
+}
+
+function filterCutoffs(rows: CutoffRow[], category: string, gender: string, quota: string): CutoffRow[] {
+  return rows
+    .filter((r) => r.category === category && r.gender === gender && r.quota === quota)
+    .sort((a, b) => (a.closingRank ?? 0) - (b.closingRank ?? 0));
+}
+
 const TYPE_LABELS: Record<string, string> = {
   IIT: 'Indian Institute of Technology (Institution of National Importance)',
   NIT: 'National Institute of Technology (Institution of National Importance)',
@@ -246,5 +279,5 @@ function collegeFaqs(inst: FactsInstitution): { q: string; a: string }[] {
 
 // ---- end collegeFacts ----
 
-export { admissionGuide, collegeFaqs, collegeHighlights, institutionTypeLabel, realEntranceExams };
+export { QUOTA_LABELS, admissionGuide, collegeFaqs, collegeHighlights, defaultQuota, filterCutoffs, institutionTypeLabel, josaaCutoffs, realEntranceExams };
 export type { AdmissionGuide };

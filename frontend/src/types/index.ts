@@ -74,6 +74,11 @@ export interface AdmissionCutoff {
   openingRank?: number | null;
   closingRank?: number | null;
   percentile?: number | null;
+  // JoSAA detail: AI / HS / OS / GO / JK / LA, gender pool, round, source note.
+  quota?: string | null;
+  gender?: string | null;
+  round?: number | null;
+  source?: string | null;
 }
 
 export interface InstitutionDetail extends InstitutionSummary {

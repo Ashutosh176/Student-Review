@@ -2,6 +2,7 @@ import { Helmet } from 'react-helmet-async';
 import { Badge } from '@/components/Badge';
 import { collegeSeoMeta } from '@/lib/seo/collegeSeo';
 import { admissionGuide } from '@/lib/collegeFacts';
+import { CutoffExplorer } from '@/components/CutoffExplorer';
 import { useCollegeContext } from './CollegeLayout';
 
 function formatInr(amount?: number | null): string | null {
@@ -13,6 +14,9 @@ export function CollegeAdmissionsPage() {
   const inst = useCollegeContext();
   const coursesWithFees = inst.courses.filter((c) => c.feePerYearInr || c.totalFeeInr);
   const guide = admissionGuide(inst);
+  // JoSAA rows (with a quota) get the filterable explorer; anything else
+  // keeps the simple table below.
+  const otherCutoffs = inst.admissionCutoffs.filter((c) => !c.quota);
   // Seed placeholder text adds nothing beyond the guide above it.
   const admissionProcess = inst.admissionProcess && !/as per the admission policy/i.test(inst.admissionProcess) ? inst.admissionProcess : null;
 
@@ -28,6 +32,7 @@ export function CollegeAdmissionsPage() {
   return (
     <div className="flex flex-col gap-4">
       {seoTags}
+      <CutoffExplorer inst={inst} />
       <div className="card">
         <h2 className="mb-1.5 text-sm font-semibold">How admission works at {inst.name}</h2>
         <p className="mb-2.5 text-[13.5px] leading-relaxed text-sub">{guide.intro}</p>
@@ -87,7 +92,7 @@ export function CollegeAdmissionsPage() {
         </div>
       )}
 
-      {inst.admissionCutoffs.length > 0 && (
+      {otherCutoffs.length > 0 && (
         <div className="card overflow-x-auto p-0">
           <h4 className="px-4 pt-3.5 text-sm">Admission cutoffs</h4>
           <p className="px-4 pb-1 text-[11.5px] text-sub">Rank or percentile needed to secure admission in a past year.</p>
@@ -103,7 +108,7 @@ export function CollegeAdmissionsPage() {
               </tr>
             </thead>
             <tbody>
-              {inst.admissionCutoffs.map((c) => (
+              {otherCutoffs.map((c) => (
                 <tr key={c.id} className="border-b border-line last:border-0">
                   <td className="px-4 py-2">{c.course.name}</td>
                   <td className="px-4 py-2">{c.examName}</td>

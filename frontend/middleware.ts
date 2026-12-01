@@ -198,12 +198,20 @@ function tabSeoMeta(inst: InstitutionDetail, tab: CollegeTab): { title: string; 
         path: `${base}/placements`,
       };
     }
-    case 'admissions':
-      return {
-        title: `${inst.name} Admissions — Process, Cutoffs & Fees — StudentReview`,
-        description: `Admission process, entrance exams, course fees and cutoff ranks for ${inst.name}, plus real applicant experiences from StudentReview.`,
-        path: `${base}/admissions`,
-      };
+    case 'admissions': {
+      const josaaYear = inst.admissionCutoffs.filter((c) => c.quota).reduce((y, c) => Math.max(y, c.year), 0);
+      return josaaYear
+        ? {
+            title: `${collegeSearchName(inst)} Cutoff ${josaaYear}: JoSAA Closing Ranks & Admission — StudentReview`,
+            description: `Official JoSAA ${josaaYear} opening and closing ranks for every programme at ${inst.name}, by category, quota and gender, plus how admission works.`,
+            path: `${base}/admissions`,
+          }
+        : {
+            title: `${inst.name} Admissions — Process, Cutoffs & Fees — StudentReview`,
+            description: `Admission process, entrance exams, course fees and cutoff ranks for ${inst.name}, plus real applicant experiences from StudentReview.`,
+            path: `${base}/admissions`,
+          };
+    }
     case 'courses':
       return {
         title: `${inst.name} Courses & Programs — StudentReview`,
@@ -279,6 +287,39 @@ type FactsInstitution = Pick<
   InstitutionDetail,
   'name' | 'slug' | 'type' | 'establishedYear' | 'website' | 'entranceExams' | 'courses' | 'locations' | 'summary'
 >;
+
+type CutoffRow = InstitutionDetail['admissionCutoffs'][number];
+
+const QUOTA_LABELS: Record<string, string> = {
+  AI: 'All India',
+  HS: 'Home State',
+  OS: 'Other State',
+  GO: 'Goa',
+  JK: 'Jammu & Kashmir',
+  LA: 'Ladakh',
+};
+
+// JoSAA cutoffs (those carrying a quota), newest year and its latest round.
+function josaaCutoffs(inst: Pick<InstitutionDetail, 'admissionCutoffs'>): { rows: CutoffRow[]; year: number; round: number | null; exam: string } | null {
+  const rows = inst.admissionCutoffs.filter((c) => c.quota && c.closingRank);
+  if (rows.length === 0) return null;
+  const year = Math.max(...rows.map((c) => c.year));
+  const ofYear = rows.filter((c) => c.year === year);
+  const round = Math.max(...ofYear.map((c) => c.round ?? 0));
+  const latest = ofYear.filter((c) => (c.round ?? 0) === round);
+  return { rows: latest, year, round: round || null, exam: latest[0].examName };
+}
+
+function defaultQuota(rows: CutoffRow[]): string {
+  const present = new Set(rows.map((r) => r.quota));
+  return ['AI', 'OS', 'HS', 'GO', 'JK', 'LA'].find((q) => present.has(q)) ?? rows[0]?.quota ?? 'AI';
+}
+
+function filterCutoffs(rows: CutoffRow[], category: string, gender: string, quota: string): CutoffRow[] {
+  return rows
+    .filter((r) => r.category === category && r.gender === gender && r.quota === quota)
+    .sort((a, b) => (a.closingRank ?? 0) - (b.closingRank ?? 0));
+}
 
 const TYPE_LABELS: Record<string, string> = {
   IIT: 'Indian Institute of Technology (Institution of National Importance)',
@@ -534,6 +575,20 @@ function admissionGuideHtml(inst: InstitutionDetail): string {
   return `<h2>How admission works at ${escapeHtml(inst.name)}</h2><p>${escapeHtml(g.intro)}</p><ol>${steps}</ol>${g.note ? `<p>${escapeHtml(g.note)}</p>` : ''}`;
 }
 
+function cutoffsHtml(inst: InstitutionDetail): string {
+  const j = josaaCutoffs(inst);
+  if (!j) return '';
+  const quota = defaultQuota(j.rows);
+  const rows = filterCutoffs(j.rows, 'OPEN', 'Gender-Neutral', quota)
+    .map((c) => `<tr><td>${escapeHtml(c.course.name)}</td><td>${c.openingRank ?? ''}</td><td>${c.closingRank ?? ''}</td></tr>`)
+    .join('');
+  if (!rows) return '';
+  return `<h2>${escapeHtml(inst.name)} cutoff ${j.year}: JoSAA closing ranks</h2>
+    <p>${escapeHtml(j.exam)} ranks, JoSAA ${j.year}${j.round ? ` round ${j.round}` : ''}, OPEN category, gender-neutral, ${escapeHtml(QUOTA_LABELS[quota] ?? quota)} quota. Other categories, quotas and female-only seats are on the page.</p>
+    <table><tr><th>Programme</th><th>Opening rank</th><th>Closing rank</th></tr>${rows}</table>
+    <p>Source: Joint Seat Allocation Authority (JoSAA), josaa.admissions.nic.in.</p>`;
+}
+
 function faqsHtml(inst: InstitutionDetail): string {
   const items = collegeFaqs(inst)
     .map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`)
@@ -571,7 +626,7 @@ function collegeContentHtml(inst: InstitutionDetail, reviews: PublicReview[], ta
     ${inst.description && !(inst.editorialOverview && /is a well-known institution located in/i.test(inst.description)) ? `<p>${escapeHtml(inst.description)}</p>` : ''}
     ${editorialOverviewHtml(inst)}
     ${highlightsHtml(inst)}
-    ${tab === 'admissions' ? admissionGuideHtml(inst) : ''}
+    ${tab === 'admissions' ? cutoffsHtml(inst) + admissionGuideHtml(inst) : ''}
     <p>${overall ? `Rated ${overall.average.toFixed(1)}/5` : 'Not yet rated'} based on ${inst.summary.reviewCount.toLocaleString('en-IN')} student reviews (${inst.summary.verifiedCount.toLocaleString('en-IN')} verified).</p>
     <h2>Student Reviews</h2>
     ${reviewsHtml || '<p>No reviews yet — be the first to share your experience.</p>'}

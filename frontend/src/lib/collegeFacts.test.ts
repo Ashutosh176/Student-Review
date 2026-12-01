@@ -74,3 +74,25 @@ describe('institution type label', () => {
     expect(institutionTypeLabel('IIT', 'Indian Institute of Technology Bombay')).toContain('Indian Institute of Technology');
   });
 });
+
+describe('JoSAA cutoff helpers', () => {
+  it('picks the latest year and round, the main quota, and sorts by closing rank', async () => {
+    const { josaaCutoffs, defaultQuota, filterCutoffs } = await import('./collegeFacts');
+    const c = (id: string, year: number, round: number, quota: string, closing: number, category = 'OPEN', gender = 'Gender-Neutral') =>
+      ({ id, courseId: id, course: { name: id }, examName: 'JEE Main', category, year, round, quota, gender, openingRank: 1, closingRank: closing }) as never;
+    const inst = {
+      admissionCutoffs: [c('old', 2024, 6, 'OS', 5), c('r5', 2025, 5, 'OS', 9), c('ee', 2025, 6, 'OS', 3000), c('cse', 2025, 6, 'OS', 800), c('hs', 2025, 6, 'HS', 400)],
+    } as unknown as InstitutionDetail;
+    const j = josaaCutoffs(inst)!;
+    expect(j.year).toBe(2025);
+    expect(j.round).toBe(6);
+    expect(j.rows.map((r) => r.id).sort()).toEqual(['cse', 'ee', 'hs']);
+    expect(defaultQuota(j.rows)).toBe('OS');
+    expect(filterCutoffs(j.rows, 'OPEN', 'Gender-Neutral', 'OS').map((r) => r.id)).toEqual(['cse', 'ee']);
+  });
+
+  it('returns null when a college has no JoSAA cutoffs', async () => {
+    const { josaaCutoffs } = await import('./collegeFacts');
+    expect(josaaCutoffs({ admissionCutoffs: [] } as unknown as InstitutionDetail)).toBeNull();
+  });
+});
