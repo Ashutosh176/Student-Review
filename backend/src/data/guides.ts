@@ -611,8 +611,8 @@ export const GUIDES: Guide[] = [
     slug: 'nirf-ranking-explained',
     title: 'NIRF Ranking Meaning: Full Form, Parameters & How to Use It',
     description:
-      'NIRF ranking meaning in simple words: full form, the five parameters it scores, what the rank does not tell you, and how to use NIRF data to pick a college.',
-    updatedAt: '2026-11-26',
+      'NIRF full form: National Institutional Ranking Framework. What the ranking means, its five parameters, what an NIRF ID is, and what the rank won\x27t tell you.',
+    updatedAt: '2026-12-04',
     relatedColleges: [],
     blocks: [
       {
@@ -653,6 +653,11 @@ export const GUIDES: Guide[] = [
         type: 'p',
         text: 'Rankings are published separately by category, such as overall, university, engineering, management, medical and law.',
       },
+      { type: 'h2', text: 'What does an NIRF ID or code mean?' },
+      {
+        type: 'p',
+        text: 'Every institution that takes part in NIRF gets an ID that starts with "IR", short for India Rankings, followed by letters for the kind of institution and a serial number (for example IR-E-U-0456). The ID is not a rank. It is a registration number you can use on nirfindia.org to find the data that college submitted: student strength, median salary of graduates, PhD numbers and more. Colleges sometimes print it on brochures; a college quoting an NIRF ID is only saying it took part, not that it ranked well.',
+      },
       { type: 'h2', text: 'What the rank does not tell you' },
       {
         type: 'ul',
@@ -691,10 +696,10 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'iiits-in-india',
-    title: 'IIITs in India: Types, List and How to Choose One',
+    title: 'IIIT Full Form, Meaning & How Many IIITs Are in India',
     description:
-      'What an IIIT is, the main types (central, PPP, state, deemed) with examples, how admission works for each, and how to judge a specific IIIT before you join.',
-    updatedAt: '2026-11-27',
+      'IIIT full form and meaning, and how many IIITs India has: 25 government IIITs in JoSAA 2025 (5 central, 20 PPP), plus state and deemed ones.',
+    updatedAt: '2026-12-04',
     relatedColleges: [
       'international-institute-of-information-technology-hyderabad',
       'indraprastha-institute-of-information-technology-delhi',
@@ -716,6 +721,20 @@ export const GUIDES: Guide[] = [
           'Focus: mainly computer science, electronics and communication, and related fields such as data science and AI.',
           'Admission: most IIITs admit B.Tech students through JEE Main and JoSAA; a few run their own admissions.',
           'Types: centrally funded, public-private partnership (PPP), state, and deemed universities.',
+        ],
+      },
+      { type: 'h2', text: 'How many IIITs are there in India?' },
+      {
+        type: 'p',
+        text: 'In JoSAA 2025 counselling there were 25 IIITs set up by the Ministry of Education: 5 fully government-funded and 20 run as public-private partnerships (PPP). JoSAA also listed the Diu campus of IIIT Vadodara and two state IIITs, IIIT Naya Raipur and IIIT Bhubaneswar. On top of these, several well-known IIITs run their own admissions and are not in JoSAA, such as IIIT Hyderabad, IIIT Delhi and IIIT Bangalore.',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Centrally funded (5): IIIT Allahabad, ABV-IIITM Gwalior, IIITDM Jabalpur, IIITDM Kancheepuram, IIITDM Kurnool.',
+          'PPP (20): Agartala, Bhagalpur, Bhopal, Dharwad, Guwahati, Kalyani, Kota, Kottayam, Lucknow, Manipur (Senapati), Nagpur, Pune, Raichur, Ranchi, Sonepat, Sri City, Surat, Tiruchirappalli, Una, Vadodara.',
+          'State IIITs in JoSAA: IIIT Naya Raipur, IIIT Bhubaneswar.',
+          'Own admissions (not in JoSAA): IIIT Hyderabad, IIIT Delhi, IIIT Bangalore and others.',
         ],
       },
       { type: 'h2', text: 'IIIT kya hota hai? (in short)' },
