@@ -147,10 +147,18 @@ function overviewDescription(inst: InstitutionDetail, reviewCount: string, overa
   // No reviews yet: lead with what the page does have, so people searching
   // the college's name have a reason to click (Search Console: "miranda
   // house" got 836 impressions and 0 clicks with the reviews-first snippet).
+  // Search Console, 26 Nov-2 Dec: "osmania university" 1,744 impressions,
+  // 3 clicks with "3 courses, admission process and entrance exams
+  // (University / state-level entrance tests and merit)". Lead with real
+  // facts (founding year, JoSAA cutoffs, real exams) instead of a course
+  // count and placeholder exam text.
   const city = inst.locations[0]?.city;
-  const exams = inst.entranceExams.slice(0, 3);
-  const courses = inst.courses.length > 0 ? `${inst.courses.length} courses` : 'courses';
-  return `${who}${city ? `, ${city}` : ''}: ${courses}, admission process${exams.length ? ` and entrance exams (${exams.join(', ')})` : ''}. Read anonymous student reviews, or be the first to review it.`;
+  const where = city && !inst.name.toLowerCase().includes(city.toLowerCase()) ? `, ${city}` : '';
+  const est = inst.establishedYear ? ` (est. ${inst.establishedYear})` : '';
+  const exams = realEntranceExams(inst).slice(0, 3);
+  const josaaYear = inst.admissionCutoffs.filter((c) => c.quota).reduce((y, c) => Math.max(y, c.year), 0);
+  const lead = josaaYear ? `JoSAA ${josaaYear} cutoffs, admission` : 'Admission process';
+  return `${who}${where}${est}. ${lead}${exams.length ? ` (${exams.join(', ')})` : ''}, courses, key facts and FAQs. Read anonymous reviews from verified students, or be the first to review it.`;
 }
 
 // A sub-tab with nothing on it yet (no reviews, courses, cutoffs or
