@@ -58,3 +58,12 @@ export const verificationLimiter = rateLimit({
   legacyHeaders: false,
   message: { success: false, message: 'Too many verification attempts, please try again later.' },
 });
+
+// Page-view pings: generous, only to stop one client inflating a count.
+export const pageViewLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 120,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, message: 'Too many requests, please try again later.' },
+});

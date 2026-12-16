@@ -4,6 +4,7 @@ import * as claimController from '../controllers/organization.controller.js';
 import { validate } from '../middlewares/validate.js';
 import { authenticate } from '../middlewares/auth.js';
 import { uploadClaimDocument } from '../middlewares/upload.js';
+import { pageViewLimiter } from '../middlewares/rateLimiters.js';
 import {
   compareQuerySchema,
   listInstitutionsQuerySchema,
@@ -26,6 +27,7 @@ router.get('/search', validate({ query: searchQuerySchema }), institutionControl
 router.get('/compare', validate({ query: compareQuerySchema }), institutionController.compare);
 router.get('/logos/:id', validate({ params: idParamSchema }), institutionController.logo);
 router.get('/:slug', validate({ params: slugParamSchema }), institutionController.getBySlug);
+router.post('/:slug/view', pageViewLimiter, validate({ params: slugParamSchema }), institutionController.recordView);
 router.get('/:slug/reviews', validate({ params: slugParamSchema, query: reviewsQuerySchema }), institutionController.institutionReviews);
 router.get('/:slug/jobs', validate({ params: slugParamSchema }), institutionController.institutionJobs);
 router.get('/:slug/questions', validate({ params: slugParamSchema }), institutionController.institutionQuestions);

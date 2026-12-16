@@ -460,6 +460,7 @@ model Institution {
   emailDomains         InstitutionEmailDomain[]
   studentVerifications StudentVerification[]
   admissionCutoffs     AdmissionCutoff[]
+  pageViews            InstitutionPageView[]
 
   @@index([type])
   @@index([verified])
@@ -537,6 +538,20 @@ model AdmissionCutoff {
   @@index([institutionId])
   @@index([courseId])
   @@map("admission_cutoffs")
+}
+
+// Daily page views of a college's pages by real browsers (bots excluded,
+// once per browser session). Shown on zero-review pages ("N people viewed
+// this page in the last 30 days") and used to pick colleges for review drives.
+model InstitutionPageView {
+  institutionId String
+  day           DateTime @db.Date
+  views         Int      @default(0)
+
+  institution Institution @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+
+  @@id([institutionId, day])
+  @@map("institution_page_views")
 }
 
 // ───────────────────────── Reviews ─────────────────────────

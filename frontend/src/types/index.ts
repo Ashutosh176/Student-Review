@@ -82,6 +82,8 @@ export interface AdmissionCutoff {
 }
 
 export interface InstitutionDetail extends InstitutionSummary {
+  // Views of this college's pages by real browsers in the last 30 days.
+  views30d?: number;
   website?: string | null;
   description?: string | null;
   establishedYear?: number | null;

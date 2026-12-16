@@ -367,8 +367,8 @@ export async function getInstitutionBySlug(slug: string) {
     },
   });
   if (!institution) throw AppError.notFound('Institution not found');
-  const summary = await ratingSummaryFor(institution.id);
-  return { ...serializePublicInstitution(institution), summary };
+  const [summary, views30d] = await Promise.all([ratingSummaryFor(institution.id), pageViewsLast30Days(institution.id)]);
+  return { ...serializePublicInstitution(institution), summary, views30d };
 }
 
 export async function getCompareData(slugs: string[]) {
@@ -384,4 +384,34 @@ export async function getCompareData(slugs: string[]) {
   return slugs
     .map((slug) => withSummaries.find((i) => i.slug === slug))
     .filter((x): x is NonNullable<typeof x> => Boolean(x));
+}
+
+// ── Page views ──
+// Crawlers, link previews and headless browsers are not people looking for a
+// college, so they never count.
+const NON_HUMAN_UA = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|whatsapp|curl|wget|python|axios|node-fetch|go-http/i;
+
+export function isHumanUserAgent(ua: string | undefined): boolean {
+  return Boolean(ua) && ua!.length > 20 && !NON_HUMAN_UA.test(ua!);
+}
+
+function startOfUtcDay(d: Date): Date {
+  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+}
+
+export async function recordPageView(slug: string, now = new Date()): Promise<boolean> {
+  const inst = await prisma.institution.findFirst({ where: { slug, status: 'APPROVED' }, select: { id: true } });
+  if (!inst) return false;
+  await prisma.institutionPageView.upsert({
+    where: { institutionId_day: { institutionId: inst.id, day: startOfUtcDay(now) } },
+    create: { institutionId: inst.id, day: startOfUtcDay(now), views: 1 },
+    update: { views: { increment: 1 } },
+  });
+  return true;
+}
+
+export async function pageViewsLast30Days(institutionId: string, now = new Date()): Promise<number> {
+  const from = startOfUtcDay(new Date(now.getTime() - 29 * 24 * 60 * 60 * 1000));
+  const agg = await prisma.institutionPageView.aggregate({ where: { institutionId, day: { gte: from } }, _sum: { views: true } });
+  return agg._sum.views ?? 0;
 }

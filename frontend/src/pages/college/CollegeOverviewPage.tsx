@@ -49,9 +49,17 @@ export function CollegeOverviewPage() {
         {inst.summary.reviewCount === 0 && (
           <div className="card mb-3 border-brand/30 bg-brand-light">
             <h4 className="mb-1 text-sm">Be the first to review {inst.name}</h4>
-            <p className="mb-3 text-[12.5px] text-sub">
-              No student has reviewed this college yet. If you study or studied here, your anonymous review helps the next batch decide.
-            </p>
+            {(inst.views30d ?? 0) >= 10 ? (
+              <p className="mb-3 text-[12.5px] text-sub">
+                <strong className="text-ink">{inst.views30d!.toLocaleString('en-IN')} people</strong> looked at {inst.name} on StudentReview in the last 30
+                days, and none of them could read what a student here thinks. If you study or studied here, a 5-minute anonymous review answers that
+                for the next batch.
+              </p>
+            ) : (
+              <p className="mb-3 text-[12.5px] text-sub">
+                No student has reviewed this college yet. If you study or studied here, your anonymous review helps the next batch decide.
+              </p>
+            )}
             <div className="flex flex-wrap gap-2">
               <Link to={`/write-review?college=${inst.slug}`} className="btn btn-primary btn-sm">
                 Write the first review
@@ -60,7 +68,10 @@ export function CollegeOverviewPage() {
                 Applied here? Share your admission experience
               </Link>
             </div>
-            <p className="mt-2 text-[11.5px] text-sub">Admission-experience reviews are open to anyone who applied, admitted or not, with no verification needed.</p>
+            <p className="mt-2 text-[11.5px] text-sub">
+              No college email? You can verify with a photo of your student ID card or fee receipt instead; it is checked by hand and never shown
+              publicly. Admission-experience reviews are open to anyone who applied, admitted or not, with no verification needed.
+            </p>
           </div>
         )}
         {showAbout && (

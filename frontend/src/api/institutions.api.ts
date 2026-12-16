@@ -43,6 +43,10 @@ export const institutionsApi = {
     const res = await api.get<ApiSuccess<InstitutionSummary[]>>('/institutions/search', { params: { q, limit } });
     return res.data.data;
   },
+  // Counts one page view; never throws (a failed count must not break the page).
+  recordView: async (slug: string) => {
+    await api.post(`/institutions/${slug}/view`).catch(() => undefined);
+  },
   getBySlug: async (slug: string) => {
     const res = await api.get<ApiSuccess<InstitutionDetail>>(`/institutions/${slug}`);
     return res.data.data;

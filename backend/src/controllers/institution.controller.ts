@@ -47,6 +47,11 @@ export const getBySlug = asyncHandler(async (req, res) => {
   ok(res, institution);
 });
 
+export const recordView = asyncHandler(async (req, res) => {
+  const counted = institutionService.isHumanUserAgent(req.get('user-agent')) && (await institutionService.recordPageView(req.params.slug));
+  ok(res, { counted });
+});
+
 export const compare = asyncHandler(async (req, res) => {
   const { slugs } = req.query as unknown as { slugs: string[] };
   const result = await institutionService.getCompareData(slugs);

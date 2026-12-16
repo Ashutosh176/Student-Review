@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, Outlet, useNavigate, useOutletContext, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Helmet } from 'react-helmet-async';
@@ -24,6 +24,19 @@ export function CollegeLayout() {
   const navigate = useNavigate();
   const isLoggedIn = useAuthStore((s) => Boolean(s.accessToken));
   const qc = useQueryClient();
+
+  // One view per college per browser session, whichever tab it lands on.
+  useEffect(() => {
+    if (!slug) return;
+    const key = `sr:viewed:${slug}`;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+    } catch {
+      // Storage blocked: count anyway.
+    }
+    void institutionsApi.recordView(slug);
+  }, [slug]);
 
   const query = useQuery({
     queryKey: ['institution', slug],
