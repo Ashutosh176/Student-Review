@@ -190,6 +190,99 @@ export const GUIDES: Guide[] = [
     ],
   },
   {
+    slug: 'nit-vs-iiit',
+    title: 'NIT vs IIIT: Which Is Better? 2025 Cutoffs Compared',
+    description:
+      'NIT or IIIT, which is better? Official JoSAA 2025 closing ranks side by side, home-state quota, fees, branches, and a simple way to decide for your rank.',
+    updatedAt: '2026-12-21',
+    relatedColleges: [
+      'national-institute-of-technology-tiruchirappalli',
+      'national-institute-of-technology-karnataka-surathkal',
+      'national-institute-of-technology-warangal',
+      'indian-institute-of-information-technology-allahabad',
+      'abv-indian-institute-of-information-technology-and-management-gwalior',
+      'indian-institute-of-information-technology-guwahati',
+    ],
+    blocks: [
+      {
+        type: 'p',
+        text: 'There is no single answer to "NIT or IIIT, which is best?". A top NIT is harder to get into than almost every IIIT, but a good IIIT can be a better choice than a lower NIT, especially for computer science. The ranks below are the official JoSAA 2025 final-round closing ranks, so you can compare real numbers instead of opinions.',
+      },
+      { type: 'h2', text: 'NIT vs IIIT in short' },
+      {
+        type: 'ul',
+        items: [
+          'Admission: both admit B.Tech students through JEE Main and JoSAA counselling.',
+          'Quota: NITs keep about half their seats for students from their own state (Home State quota), so your state changes your chances a lot. Most government IIITs admit everyone on one All India list.',
+          'Branches: NITs offer the full range of engineering branches; IIITs focus on computer science, electronics and IT.',
+          'Size and age: there are 31 NITs, most of them decades old with large campuses and alumni networks. Most IIITs were set up after 2013 and are smaller.',
+          'Fees: public-private partnership (PPP) IIITs usually charge more than NITs. Check each institute\'s fee page before choice filling.',
+          'Status: NITs and the government IIITs are all Institutions of National Importance.',
+        ],
+      },
+      { type: 'h2', text: 'NIT or IIIT which is best? (in short, Hinglish)' },
+      {
+        type: 'p',
+        text: 'Top NIT (Trichy, Surathkal, Warangal) ka CSE almost har IIIT se upar hai. Lekin agar aapka rank kisi neeche wale NIT ke CSE tak hi pahunchta hai, toh IIIT Allahabad ya ABV-IIITM Gwalior jaise purane IIIT ka CSE/IT achha option ho sakta hai. Home State quota NIT mein bahut farak dalta hai, isliye apne state ka NIT zaroor check karo. Branch aur college dono dekho, sirf naam nahi.',
+      },
+      { type: 'h2', text: 'JoSAA 2025 closing ranks: CSE at NITs vs IIITs' },
+      {
+        type: 'p',
+        text: 'B.Tech Computer Science (IIIT Allahabad: Information Technology), OPEN category, gender-neutral seats, final round of JoSAA 2025. NIT ranks are for the Other State quota; IIIT ranks are All India. A lower number means harder to get.',
+      },
+      {
+        type: 'ul',
+        items: [
+          'NIT Tiruchirappalli: 1,449',
+          'NIT Surathkal: 1,827',
+          'NIT Warangal: 2,409',
+          'NIT Rourkela: 3,431',
+          'MNNIT Allahabad: 4,594',
+          'NIT Calicut: 5,222',
+          'MNIT Jaipur: 5,601',
+          'IIIT Allahabad (Information Technology): 6,094',
+          'VNIT Nagpur: 6,359',
+          'NIT Kurukshetra: 7,037',
+          'SVNIT Surat: 8,130',
+          'ABV-IIITM Gwalior: 9,527',
+          'NIT Durgapur: 9,836',
+          'NIT Hamirpur: 12,586',
+          'NIT Raipur: 13,559',
+          'NIT Patna: 14,996',
+          'IIIT Guwahati: 22,739',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'So IIIT Allahabad\'s IT seat closed between MNIT Jaipur and VNIT Nagpur CSE, and ABV-IIITM Gwalior CSE closed close to NIT Durgapur CSE. The newer IIITs close much later than most NITs. Full programme-wise tables, with every category, quota and the female-only pool, are on each college\'s admissions page on StudentReview.in.',
+      },
+      { type: 'h2', text: 'Your home state changes the answer' },
+      {
+        type: 'p',
+        text: 'At an NIT, Home State seats are filled from a separate list, and the closing rank can be very different from the Other State rank. In JoSAA 2025, CSE at NIT Tiruchirappalli closed at 1,449 for Other State students but at 4,569 for Tamil Nadu students; at NIT Calicut it was 5,222 for Other State and 8,428 for Kerala students. The same held at NIT Surathkal (1,827 vs 2,800), NIT Warangal (2,409 vs 3,530) and NIT Rourkela (3,431 vs 7,853). Before deciding NIT vs IIIT, look up the Home State closing rank of the NIT in your own state.',
+      },
+      { type: 'h2', text: 'Branch or college: CSE at an IIIT vs another branch at a top NIT' },
+      {
+        type: 'p',
+        text: 'Many students choose between a non-CSE branch at a top NIT and CSE at an IIIT. For reference, Electronics and Communication (ECE) at the top NITs closed at 3,283 (Trichy), 4,347 (Surathkal), 5,057 (Warangal) and 5,785 (Rourkela) for Other State students in 2025. If you are sure you want a software career, CSE or IT at a well-established IIIT is a strong choice. If you are unsure, or interested in core electronics, power or mechanical work, a top NIT gives you more branches, a bigger campus and a larger alumni network.',
+      },
+      { type: 'h2', text: 'How to decide in 4 steps' },
+      {
+        type: 'ol',
+        items: [
+          'List every NIT and IIIT branch your rank can realistically get, using last year\'s final-round closing ranks for your category, quota and gender pool.',
+          'Mark the branches you actually want to study. A college you like with a branch you dislike is a four-year problem.',
+          'Compare fees, location and campus for the shortlist. PPP IIITs can cost noticeably more over four years.',
+          'Read what current students say about placements, faculty and hostel life at each shortlisted college, and fill your choices in that order.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Ranks change every year, so use these as a guide, not a promise, and always confirm on josaa.admissions.nic.in before choice filling. If you study at an NIT or IIIT, an honest anonymous review of your college on StudentReview.in helps the next batch make this exact decision.',
+      },
+    ],
+  },
+  {
     slug: 'iit-vs-nit-vs-iiit',
     title: 'IIT vs NIT vs IIIT: Which Is Better? Quick Comparison',
     description:
