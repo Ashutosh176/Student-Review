@@ -158,6 +158,13 @@ function overviewDescription(inst: InstitutionDetail, reviewCount: string, overa
   const exams = realEntranceExams(inst).slice(0, 3);
   const josaaYear = inst.admissionCutoffs.filter((c) => c.quota).reduce((y, c) => Math.max(y, c.year), 0);
   const lead = josaaYear ? `JoSAA ${josaaYear} cutoffs, admission` : 'Admission process';
+  // Brand searches ("osmania university", 19k impressions, 6 clicks in 28
+  // days) need a reason to pick us over the official site: lead with the
+  // official placement numbers when we have them.
+  const nirf = placementSummary(inst);
+  if (nirf) {
+    return `${who}${where}${est}: ${nirf.placed.toLocaleString('en-IN')} of ${nirf.graduating.toLocaleString('en-IN')} graduates placed (${nirf.year}), median salary ${formatLakh(nirf.medianSalary)} as per NIRF ${nirf.nirfYear}. ${lead}${exams.length ? ` (${exams.join(', ')})` : ''}, courses and FAQs.`;
+  }
   return `${who}${where}${est}. ${lead}${exams.length ? ` (${exams.join(', ')})` : ''}, courses, key facts and FAQs. Read anonymous reviews from verified students, or be the first to review it.`;
 }
 
@@ -249,11 +256,15 @@ function tabSeoMeta(inst: InstitutionDetail, tab: CollegeTab): { title: string; 
       };
     case 'overview':
     default:
+      const nirfOverview = placementSummary(inst);
+      const median = nirfOverview ? ` (${formatLakh(nirfOverview.medianSalary).replace('lakh', 'Lakh')} Median)` : '';
       return {
         title:
           inst.summary.reviewCount > 0
-            ? `${collegeSearchName(inst)} Student Reviews, Ratings & Placements — StudentReview`
-            : `${collegeSearchName(inst)}: Courses, Admission & Student Reviews — StudentReview`,
+            ? `${collegeSearchName(inst)} Student Reviews, Ratings & Placements${median} — StudentReview`
+            : nirfOverview
+              ? `${collegeSearchName(inst)}: Placements${median}, Admission & Reviews — StudentReview`
+              : `${collegeSearchName(inst)}: Courses, Admission & Student Reviews — StudentReview`,
         description: overviewDescription(inst, reviewCount, overall),
         path: base,
       };
