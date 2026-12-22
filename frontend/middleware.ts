@@ -168,8 +168,9 @@ function overviewDescription(inst: InstitutionDetail, reviewCount: string, overa
 function collegeTabHasContent(inst: InstitutionDetail, tab: CollegeTab, questionCount?: number): boolean {
   switch (tab) {
     case 'reviews':
-    case 'placements':
       return inst.summary.reviewCount > 0;
+    case 'placements':
+      return inst.summary.reviewCount > 0 || placementSummary(inst) !== null;
     case 'courses':
       return inst.courses.length > 0;
     case 'admissions':
@@ -200,6 +201,14 @@ function tabSeoMeta(inst: InstitutionDetail, tab: CollegeTab): { title: string; 
       };
     case 'placements': {
       const placement = inst.summary.ratings.find((r) => r.category === 'PLACEMENT');
+      const nirf = placementSummary(inst);
+      if (nirf) {
+        return {
+          title: `${collegeSearchName(inst)} Placements: Median Salary ${formatLakh(nirf.medianSalary)} (NIRF ${nirf.nirfYear}) — StudentReview`,
+          description: `Official NIRF ${nirf.nirfYear} figures for ${inst.name}: ${nirf.placed.toLocaleString('en-IN')} of ${nirf.graduating.toLocaleString('en-IN')} graduates of the ${nirf.year} batch (${programmeLabel(nirf.programme)}) placed, median salary ${formatLakh(nirf.medianSalary)} a year.`,
+          path: `${base}/placements`,
+        };
+      }
       return {
         title: `${inst.name} Placements — Student Reviews & Ratings — StudentReview`,
         description: `How students rate placements at ${inst.name}${placement ? ` — ${placement.average.toFixed(1)}/5 based on ${placement.count} reviews` : ''}. Read real placement experiences before you apply.`,
@@ -293,7 +302,7 @@ function collegeStructuredData(inst: InstitutionDetail, origin: string) {
 
 type FactsInstitution = Pick<
   InstitutionDetail,
-  'name' | 'slug' | 'type' | 'establishedYear' | 'website' | 'entranceExams' | 'courses' | 'locations' | 'summary'
+  'name' | 'slug' | 'type' | 'establishedYear' | 'website' | 'entranceExams' | 'courses' | 'locations' | 'summary' | 'placementStats'
 >;
 
 type CutoffRow = InstitutionDetail['admissionCutoffs'][number];
@@ -382,6 +391,50 @@ function joinList(items: string[]): string {
   return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
 }
 
+// ---- NIRF placement figures ----
+type PlacementSection = NonNullable<InstitutionDetail['placementStats']>['sections'][number];
+
+// Which programme length to lead with for each kind of college.
+const MAIN_PROGRAMME: Record<string, string[]> = {
+  IIT: ['UG 4-year', 'UG 5-year'],
+  NIT: ['UG 4-year', 'UG 5-year'],
+  IIIT: ['UG 4-year', 'UG 5-year'],
+  ENGINEERING_COLLEGE: ['UG 4-year', 'UG 5-year'],
+  MANAGEMENT_INSTITUTE: ['PG 2-year'],
+  LAW_SCHOOL: ['UG 5-year', 'PG 1-year'],
+  ARTS_SCIENCE_COLLEGE: ['UG 3-year', 'PG 2-year'],
+  MEDICAL_COLLEGE: ['PG 3-year', 'PG 2-year', 'UG 5-year'],
+};
+
+function programmeLabel(programme: string): string {
+  const m = /^(UG|PG|PG-Integrated) (\d+)-year$/.exec(programme);
+  if (!m) return programme;
+  const level = m[1] === 'UG' ? 'undergraduate' : m[1] === 'PG' ? 'postgraduate' : 'integrated';
+  return `${m[2]}-year ${level} programmes`;
+}
+
+function formatLakh(rupees: number): string {
+  const lakh = rupees / 100000;
+  return `₹${Number(lakh.toFixed(lakh >= 10 ? 1 : 2))} lakh`;
+}
+
+// Programmes with real placements, the college's main one first.
+function placementSections(inst: Pick<InstitutionDetail, 'type' | 'placementStats'>): PlacementSection[] {
+  const sections = (inst.placementStats?.sections ?? []).filter((s) => s.rows.some((r) => r.placed > 0 && r.medianSalary > 0));
+  const pref = MAIN_PROGRAMME[inst.type] ?? [];
+  const rank = (s: PlacementSection) => (pref.indexOf(s.programme) < 0 ? 99 : pref.indexOf(s.programme));
+  const size = (s: PlacementSection) => s.rows[s.rows.length - 1]?.graduating ?? 0;
+  return [...sections].sort((a, b) => rank(a) - rank(b) || size(b) - size(a));
+}
+
+// Latest batch of the main programme, for highlights and search snippets.
+function placementSummary(inst: Pick<InstitutionDetail, 'type' | 'placementStats'>) {
+  const main = placementSections(inst)[0];
+  const latest = main ? [...main.rows].reverse().find((r) => r.graduating > 0 && r.medianSalary > 0) : undefined;
+  if (!main || !latest || !inst.placementStats) return null;
+  return { programme: main.programme, nirfYear: inst.placementStats.year, ...latest };
+}
+
 function collegeHighlights(inst: FactsInstitution): { label: string; value: string }[] {
   const loc = inst.locations[0];
   const exams = realEntranceExams(inst);
@@ -404,6 +457,13 @@ function collegeHighlights(inst: FactsInstitution): { label: string; value: stri
         ? `${inst.summary.reviewCount} (${inst.summary.verifiedCount} verified)`
         : 'None yet',
   });
+  const placement = placementSummary(inst);
+  if (placement) {
+    rows.push({
+      label: `Median salary (NIRF ${placement.nirfYear})`,
+      value: `${formatLakh(placement.medianSalary)} a year, ${programmeLabel(placement.programme)}, ${placement.year} batch`,
+    });
+  }
   if (inst.website) rows.push({ label: 'Official website', value: inst.website.replace(/^https?:\/\//, '').replace(/\/$/, '') });
   return rows;
 }
@@ -606,6 +666,23 @@ function cutoffsHtml(inst: InstitutionDetail): string {
     <p>Source: Joint Seat Allocation Authority (JoSAA), josaa.admissions.nic.in.</p>`;
 }
 
+function placementsHtml(inst: InstitutionDetail): string {
+  const sections = placementSections(inst);
+  if (!sections.length || !inst.placementStats) return '';
+  const tables = sections
+    .map(
+      (s) => `<h3>${escapeHtml(programmeLabel(s.programme))}</h3>
+    <table><tr><th>Graduating batch</th><th>Graduated</th><th>Placed</th><th>Median salary</th><th>Higher studies</th></tr>${s.rows
+      .map((r) => `<tr><td>${r.year}</td><td>${r.graduating}</td><td>${r.placed}</td><td>${r.medianSalary ? formatLakh(r.medianSalary) : ''}</td><td>${r.higherStudies}</td></tr>`)
+      .join('')}</table>`,
+    )
+    .join('');
+  return `<h2>${escapeHtml(inst.name)} placements: NIRF ${inst.placementStats.year} data</h2>
+    <p>Placement figures for the last three graduating batches, as reported by ${escapeHtml(inst.name)} to the National Institutional Ranking Framework (NIRF). "Placed" does not include students who went on to higher studies.</p>
+    ${tables}
+    <p>Source: NIRF India Rankings ${inst.placementStats.year}, institution data (${escapeHtml(inst.placementStats.nirfId)}).</p>`;
+}
+
 function faqsHtml(inst: InstitutionDetail): string {
   const items = collegeFaqs(inst)
     .map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`)
@@ -644,6 +721,7 @@ function collegeContentHtml(inst: InstitutionDetail, reviews: PublicReview[], ta
     ${editorialOverviewHtml(inst)}
     ${highlightsHtml(inst)}
     ${tab === 'admissions' ? cutoffsHtml(inst) + admissionGuideHtml(inst) : ''}
+    ${tab === 'placements' ? placementsHtml(inst) : ''}
     <p>${overall ? `Rated ${overall.average.toFixed(1)}/5` : 'Not yet rated'} based on ${inst.summary.reviewCount.toLocaleString('en-IN')} student reviews (${inst.summary.verifiedCount.toLocaleString('en-IN')} verified).</p>
     <h2>Student Reviews</h2>
     ${reviewsHtml || '<p>No reviews yet — be the first to share your experience.</p>'}

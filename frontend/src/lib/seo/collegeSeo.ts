@@ -1,5 +1,5 @@
 import type { InstitutionDetail } from '../../types';
-import { realEntranceExams } from '../collegeFacts';
+import { formatLakh, placementSummary, programmeLabel, realEntranceExams } from '../collegeFacts';
 
 // Isomorphic (no `window`/`document`) — used by both CollegeLayout's client-side
 // <Helmet> and middleware.ts's edge-rendered HTML for bots, so the two can never
@@ -97,8 +97,9 @@ function overviewDescription(inst: InstitutionDetail, reviewCount: string, overa
 export function collegeTabHasContent(inst: InstitutionDetail, tab: CollegeTab, questionCount?: number): boolean {
   switch (tab) {
     case 'reviews':
-    case 'placements':
       return inst.summary.reviewCount > 0;
+    case 'placements':
+      return inst.summary.reviewCount > 0 || placementSummary(inst) !== null;
     case 'courses':
       return inst.courses.length > 0;
     case 'admissions':
@@ -129,6 +130,14 @@ function tabSeoMeta(inst: InstitutionDetail, tab: CollegeTab): CollegeSeoMeta {
       };
     case 'placements': {
       const placement = inst.summary.ratings.find((r) => r.category === 'PLACEMENT');
+      const nirf = placementSummary(inst);
+      if (nirf) {
+        return {
+          title: `${collegeSearchName(inst)} Placements: Median Salary ${formatLakh(nirf.medianSalary)} (NIRF ${nirf.nirfYear}) — StudentReview`,
+          description: `Official NIRF ${nirf.nirfYear} figures for ${inst.name}: ${nirf.placed.toLocaleString('en-IN')} of ${nirf.graduating.toLocaleString('en-IN')} graduates of the ${nirf.year} batch (${programmeLabel(nirf.programme)}) placed, median salary ${formatLakh(nirf.medianSalary)} a year.`,
+          path: `${base}/placements`,
+        };
+      }
       return {
         title: `${inst.name} Placements — Student Reviews & Ratings — StudentReview`,
         description: `How students rate placements at ${inst.name}${placement ? ` — ${placement.average.toFixed(1)}/5 based on ${placement.count} reviews` : ''}. Read real placement experiences before you apply.`,

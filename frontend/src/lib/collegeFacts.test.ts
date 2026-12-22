@@ -75,6 +75,47 @@ describe('institution type label', () => {
   });
 });
 
+describe('NIRF placement helpers', () => {
+  const stats = {
+    source: 'NIRF',
+    year: 2025,
+    nirfId: 'IR-E-U-0456',
+    sourceUrl: 'https://www.nirfindia.org/x.pdf',
+    sections: [
+      { programme: 'PG 2-year', rows: [{ year: '2023-24', graduating: 900, placed: 600, medianSalary: 1200000, higherStudies: 10 }] },
+      {
+        programme: 'UG 4-year',
+        rows: [
+          { year: '2022-23', graduating: 639, placed: 496, medianSalary: 1663440, higherStudies: 96 },
+          { year: '2023-24', graduating: 714, placed: 549, medianSalary: 1750000, higherStudies: 153 },
+        ],
+      },
+      { programme: 'UG 5-year', rows: [{ year: '2023-24', graduating: 0, placed: 0, medianSalary: 0, higherStudies: 0 }] },
+    ],
+  };
+
+  it('leads with the main programme for the college type and drops empty ones', async () => {
+    const { placementSections, placementSummary } = await import('./collegeFacts');
+    expect(placementSections({ type: 'IIT', placementStats: stats }).map((s) => s.programme)).toEqual(['UG 4-year', 'PG 2-year']);
+    expect(placementSections({ type: 'MANAGEMENT_INSTITUTE', placementStats: stats })[0].programme).toBe('PG 2-year');
+    expect(placementSummary({ type: 'IIT', placementStats: stats })).toMatchObject({ programme: 'UG 4-year', year: '2023-24', medianSalary: 1750000, nirfYear: 2025 });
+    expect(placementSummary({ type: 'IIT', placementStats: null })).toBeNull();
+  });
+
+  it('formats salaries in lakh and labels programmes', async () => {
+    const { formatLakh, programmeLabel } = await import('./collegeFacts');
+    expect(formatLakh(1750000)).toBe('₹17.5 lakh');
+    expect(formatLakh(425000)).toBe('₹4.25 lakh');
+    expect(formatLakh(3100000)).toBe('₹31 lakh');
+    expect(programmeLabel('UG 4-year')).toBe('4-year undergraduate programmes');
+  });
+
+  it('adds the median salary to the highlights', () => {
+    const rows = collegeHighlights({ ...base, placementStats: stats });
+    expect(rows.find((r) => r.label === 'Median salary (NIRF 2025)')?.value).toBe('₹17.5 lakh a year, 4-year undergraduate programmes, 2023-24 batch');
+  });
+});
+
 describe('JoSAA cutoff helpers', () => {
   it('picks the latest year and round, the main quota, and sorts by closing rank', async () => {
     const { josaaCutoffs, defaultQuota, filterCutoffs } = await import('./collegeFacts');

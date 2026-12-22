@@ -81,9 +81,27 @@ export interface AdmissionCutoff {
   source?: string | null;
 }
 
+export interface PlacementRow {
+  year: string; // graduating batch, e.g. "2023-24"
+  graduating: number;
+  placed: number;
+  medianSalary: number; // rupees per year
+  higherStudies: number;
+}
+
+// Official placement figures from the institution's NIRF data submission.
+export interface PlacementStats {
+  source: string;
+  year: number;
+  nirfId: string;
+  sourceUrl: string;
+  sections: { programme: string; rows: PlacementRow[] }[];
+}
+
 export interface InstitutionDetail extends InstitutionSummary {
   // Views of this college's pages by real browsers in the last 30 days.
   views30d?: number;
+  placementStats?: PlacementStats | null;
   website?: string | null;
   description?: string | null;
   establishedYear?: number | null;

@@ -425,6 +425,11 @@ model Institution {
   // campus, admissions) — clearly labelled on the page, never shown as or
   // counted toward reviews, ratings, or rankings. Admin-editable.
   editorialOverview         String?
+  // Official placement figures from the institution's NIRF data submission
+  // (scripts/import-nirf-placements.ts): { source, year, nirfId, sourceUrl,
+  // sections: [{ programme: "UG 4-year", rows: [{ year, graduating, placed,
+  // medianSalary, higherStudies }] }] }. Null when we have no NIRF data.
+  placementStats            Json?
   aiSummary                 String?
   aiSummaryUpdatedAt        DateTime?
   // First-review outreach (services/outreach.service.ts): once a college's

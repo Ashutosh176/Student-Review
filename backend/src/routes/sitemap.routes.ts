@@ -20,6 +20,7 @@ router.get('/sitemap.xml', async (req, res, next) => {
         slug: true,
         updatedAt: true,
         admissionProcess: true,
+        placementStats: true,
         _count: {
           select: {
             reviews: { where: { ...publicReviewWhere(), type: 'EXPERIENCE' } },
@@ -39,7 +40,8 @@ router.get('/sitemap.xml', async (req, res, next) => {
     // canonical points at the main page instead (frontend collegeTabHasContent).
     const collegePaths = (i: (typeof institutions)[number]) => [
       '',
-      ...(i._count.reviews > 0 ? ['/reviews', '/placements'] : []),
+      ...(i._count.reviews > 0 ? ['/reviews'] : []),
+      ...(i._count.reviews > 0 || i.placementStats ? ['/placements'] : []),
       ...(i._count.courses > 0 ? ['/courses'] : []),
       ...(i._count.admissionCutoffs > 0 || i.admissionProcess ? ['/admissions'] : []),
       ...(i._count.questions > 0 ? ['/questions'] : []),
