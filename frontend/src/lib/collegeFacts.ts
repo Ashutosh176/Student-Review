@@ -133,9 +133,13 @@ function formatLakh(rupees: number): string {
 // Programmes with real placements, the college's main one first.
 function placementSections(inst: Pick<InstitutionDetail, 'type' | 'placementStats'>): PlacementSection[] {
   const sections = (inst.placementStats?.sections ?? []).filter((s) => s.rows.some((r) => r.placed > 0 && r.medianSalary > 0));
-  const pref = MAIN_PROGRAMME[inst.type] ?? [];
-  const rank = (s: PlacementSection) => (pref.indexOf(s.programme) < 0 ? 99 : pref.indexOf(s.programme));
   const size = (s: PlacementSection) => s.rows[s.rows.length - 1]?.graduating ?? 0;
+  const largest = Math.max(0, ...sections.map(size));
+  // The type's usual programme leads only if it is a real share of the
+  // college's graduates (Osmania is filed as arts & science, but its 3-year
+  // UG has 55 graduates against 2,105 in 2-year PG).
+  const pref = (MAIN_PROGRAMME[inst.type] ?? []).filter((p) => sections.some((s) => s.programme === p && size(s) * 4 >= largest));
+  const rank = (s: PlacementSection) => (pref.indexOf(s.programme) < 0 ? 99 : pref.indexOf(s.programme));
   return [...sections].sort((a, b) => rank(a) - rank(b) || size(b) - size(a));
 }
 
@@ -143,7 +147,10 @@ function placementSections(inst: Pick<InstitutionDetail, 'type' | 'placementStat
 function placementSummary(inst: Pick<InstitutionDetail, 'type' | 'placementStats'>) {
   const main = placementSections(inst)[0];
   const latest = main ? [...main.rows].reverse().find((r) => r.graduating > 0 && r.medianSalary > 0) : undefined;
-  if (!main || !latest || !inst.placementStats) return null;
+  // A median under ₹2 lakh for a whole programme is almost always a reporting
+  // slip (Calcutta PG: ₹9.2 lakh, then ₹1 lakh, ₹1.1 lakh); keep it out of
+  // headlines. The full table on the Placements tab still shows it.
+  if (!main || !latest || !inst.placementStats || latest.medianSalary < 200000) return null;
   return { programme: main.programme, nirfYear: inst.placementStats.year, ...latest };
 }
 

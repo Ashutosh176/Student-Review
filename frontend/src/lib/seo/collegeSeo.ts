@@ -92,7 +92,7 @@ function overviewDescription(inst: InstitutionDetail, reviewCount: string, overa
   // official placement numbers when we have them.
   const nirf = placementSummary(inst);
   if (nirf) {
-    return `${who}${where}${est}: ${nirf.placed.toLocaleString('en-IN')} of ${nirf.graduating.toLocaleString('en-IN')} graduates placed (${nirf.year}), median salary ${formatLakh(nirf.medianSalary)} as per NIRF ${nirf.nirfYear}. ${lead}${exams.length ? ` (${exams.join(', ')})` : ''}, courses and FAQs.`;
+    return `${who}${where}${est}: ${nirf.placed.toLocaleString('en-IN')} of ${nirf.graduating.toLocaleString('en-IN')} ${nirf.programme.startsWith('UG') ? 'UG' : 'PG'} graduates placed (${nirf.year}), median salary ${formatLakh(nirf.medianSalary)} as per NIRF ${nirf.nirfYear}. ${lead}${exams.length ? ` (${exams.join(', ')})` : ''}, courses and FAQs.`;
   }
   return `${who}${where}${est}. ${lead}${exams.length ? ` (${exams.join(', ')})` : ''}, courses, key facts and FAQs. Read anonymous reviews from verified students, or be the first to review it.`;
 }
