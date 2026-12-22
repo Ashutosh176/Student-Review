@@ -8,6 +8,7 @@ import { DashboardTopbar } from '@/layouts/DashboardLayout';
 import { Badge, type BadgeKind } from '@/components/Badge';
 import { Stars } from '@/components/Stars';
 import { EmptyState } from '@/components/LoadingSkeleton';
+import { ShareWithBatch } from '@/components/ShareWithBatch';
 
 const STATUS_BADGE: Record<string, { kind: BadgeKind; label: string }> = {
   APPROVED: { kind: 'verified', label: 'Approved' },
@@ -52,6 +53,14 @@ export function MyReviewsPage() {
         }
       />
       {query.data && query.data.length === 0 && <EmptyState icon="📝" title="You haven't written any reviews yet" />}
+      {(() => {
+        const latest = query.data?.find((r) => r.status === 'APPROVED' || r.status === 'PENDING');
+        return latest ? (
+          <div className="mb-4">
+            <ShareWithBatch slug={latest.institution.slug} name={latest.institution.name} compact />
+          </div>
+        ) : null;
+      })()}
       {pendingClarifications.map((r) => (
         <div key={r.id} className="card mb-4 border-warning">
           <div className="mb-1.5 flex flex-wrap items-center gap-2 text-sm font-semibold">
