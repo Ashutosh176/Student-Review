@@ -17,6 +17,7 @@ import { homeSeo, homeStructuredData } from '@/lib/seo/siteSeo';
 import { guidesApi } from '@/api/guides.api';
 import { HOME_COLLEGE_TYPES, HOME_EXAMS, HOME_FAQS, HOME_POPULAR_COLLEGES, homeVideoStructuredData } from '@/lib/homeContent';
 import { HomeVideoSection } from '@/components/HomeVideoSection';
+import { WriteReviewNudge } from '@/components/WriteReviewNudge';
 
 export function HomePage() {
   const statsQuery = useQuery({ queryKey: ['institutions', 'stats'], queryFn: institutionsApi.stats, staleTime: 5 * 60 * 1000 });
@@ -264,6 +265,7 @@ export function HomePage() {
           ))}
         </div>
       </section>
+      <WriteReviewNudge />
     </>
   );
 }

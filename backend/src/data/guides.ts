@@ -283,6 +283,239 @@ export const GUIDES: Guide[] = [
     ],
   },
   {
+    slug: "highest-median-salary-colleges-india",
+    title: "Highest Placement Colleges in India by Median Salary (NIRF 2025)",
+    description: "IITs, NITs, IIMs, NLUs and DU colleges ranked by official median salary and placement rate for the 2023-24 batch, from NIRF 2025 data.",
+    updatedAt: "2026-12-22",
+    relatedColleges: [
+      "international-institute-of-information-technology-hyderabad",
+      "indian-institute-of-technology-patna",
+      "indian-institute-of-technology-hyderabad",
+      "indian-institute-of-technology-bhu-varanasi",
+      "indian-institute-of-management-bangalore",
+      "west-bengal-national-university-of-juridical-sciences",
+      "hindu-college"
+    ],
+    blocks: [
+      {
+        type: "p",
+        text: "Every college ranked by NIRF has to publish its placement record: how many students graduated, how many were placed, the median salary and how many went on to higher studies. These are the colleges' own figures, submitted to the Ministry of Education for NIRF 2025, and they are far more reliable than the \"highest package\" numbers in brochures. Below are 114 well-known colleges ranked by the median salary of their 2023-24 graduating batch."
+      },
+      {
+        type: "h2",
+        text: "Top 10 engineering colleges by median salary (B.Tech, 2023-24)"
+      },
+      {
+        type: "ol",
+        items: [
+          "IIIT Hyderabad: ₹32 lakh median, 177 of 188 graduates placed (94%)",
+          "IIT Patna: ₹22.5 lakh median, 320 of 335 graduates placed (96%)",
+          "IIT Hyderabad: ₹21 lakh median, 306 of 399 graduates placed (77%)",
+          "IIT (BHU) Varanasi: ₹20 lakh median, 996 of 1,073 graduates placed (93%)",
+          "IIT Kharagpur: ₹19.8 lakh median, 517 of 679 graduates placed (76%)",
+          "IIT Bombay: ₹19.6 lakh median, 731 of 990 graduates placed (74%)",
+          "IIT Guwahati: ₹19.5 lakh median, 658 of 856 graduates placed (77%)",
+          "IIT Indore: ₹19.5 lakh median, 234 of 331 graduates placed (71%)",
+          "IIT Kanpur: ₹19.4 lakh median, 754 of 1,133 graduates placed (67%)",
+          "IIT Delhi: ₹19.1 lakh median, 711 of 946 graduates placed (75%)"
+        ]
+      },
+      {
+        type: "p",
+        text: "The median is the middle salary among students who were placed: half earned more, half earned less. It is a much better guide than the average or the highest package, which a handful of very large offers can inflate."
+      },
+      {
+        type: "h2",
+        text: "IITs ranked by median salary"
+      },
+      {
+        type: "p",
+        text: "Figures are for 4-year B.Tech programmes. Newer and smaller IITs graduate fewer students, so one batch can move their median a lot from year to year."
+      },
+      {
+        type: "ol",
+        items: [
+          "IIT Patna: ₹22.5 lakh median, 320 of 335 graduates placed (96%)",
+          "IIT Hyderabad: ₹21 lakh median, 306 of 399 graduates placed (77%)",
+          "IIT (BHU) Varanasi: ₹20 lakh median, 996 of 1,073 graduates placed (93%)",
+          "IIT Kharagpur: ₹19.8 lakh median, 517 of 679 graduates placed (76%)",
+          "IIT Bombay: ₹19.6 lakh median, 731 of 990 graduates placed (74%)",
+          "IIT Guwahati: ₹19.5 lakh median, 658 of 856 graduates placed (77%)",
+          "IIT Indore: ₹19.5 lakh median, 234 of 331 graduates placed (71%)",
+          "IIT Kanpur: ₹19.4 lakh median, 754 of 1,133 graduates placed (67%)",
+          "IIT Delhi: ₹19.1 lakh median, 711 of 946 graduates placed (75%)",
+          "IIT Mandi: ₹18.5 lakh median, 196 of 280 graduates placed (70%)",
+          "IIT Madras: ₹17.5 lakh median, 549 of 714 graduates placed (77%)",
+          "IIT Roorkee: ₹17 lakh median, 769 of 1,102 graduates placed (70%)",
+          "IIT Ropar: ₹17 lakh median, 220 of 321 graduates placed (69%)",
+          "IIT Bhubaneswar: ₹14 lakh median, 254 of 321 graduates placed (79%)",
+          "IIT Gandhinagar: ₹14 lakh median, 160 of 214 graduates placed (75%)",
+          "IIT (ISM) Dhanbad: ₹12 lakh median, 714 of 884 graduates placed (81%)",
+          "IIT Bhilai: ₹12 lakh median, 116 of 162 graduates placed (72%)",
+          "IIT Jodhpur: ₹12 lakh median, 322 of 418 graduates placed (77%)",
+          "IIT Palakkad: ₹12 lakh median, 105 of 156 graduates placed (67%)",
+          "IIT Jammu: ₹11.7 lakh median, 113 of 178 graduates placed (63%)",
+          "IIT Dharwad: ₹11.6 lakh median, 95 of 154 graduates placed (62%)",
+          "IIT Tirupati: ₹11 lakh median, 114 of 205 graduates placed (56%)"
+        ]
+      },
+      {
+        type: "h2",
+        text: "NITs ranked by median salary"
+      },
+      {
+        type: "ol",
+        items: [
+          "NIT Rourkela: ₹15.3 lakh median, 821 of 1,011 graduates placed (81%)",
+          "NIT Tiruchirappalli: ₹14.3 lakh median, 791 of 1,029 graduates placed (77%)",
+          "NIT Warangal: ₹14.2 lakh median, 650 of 909 graduates placed (72%)",
+          "NIT Karnataka, Surathkal: ₹14 lakh median, 756 of 986 graduates placed (77%)",
+          "NIT Calicut: ₹12.5 lakh median, 799 of 902 graduates placed (89%)",
+          "NIT Durgapur: ₹11.2 lakh median, 566 of 810 graduates placed (70%)",
+          "Malaviya NIT Jaipur: ₹11 lakh median, 603 of 733 graduates placed (82%)",
+          "Maulana Azad NIT Bhopal: ₹11 lakh median, 863 of 963 graduates placed (90%)",
+          "NIT Silchar: ₹11 lakh median, 520 of 823 graduates placed (63%)",
+          "NIT Hamirpur: ₹10.1 lakh median, 632 of 757 graduates placed (83%)",
+          "Sardar Vallabhbhai NIT, Surat: ₹9.68 lakh median, 596 of 808 graduates placed (74%)",
+          "NIT Kurukshetra: ₹9 lakh median, 590 of 1,100 graduates placed (54%)",
+          "Visvesvaraya NIT Nagpur: ₹9 lakh median, 575 of 756 graduates placed (76%)",
+          "NIT Raipur: ₹8.5 lakh median, 724 of 1,000 graduates placed (72%)",
+          "Dr. B. R. Ambedkar NIT Jalandhar: ₹7.94 lakh median, 720 of 1,082 graduates placed (67%)",
+          "NIT Patna: ₹7 lakh median, 591 of 738 graduates placed (80%)"
+        ]
+      },
+      {
+        type: "h2",
+        text: "Other engineering colleges and universities (B.Tech)"
+      },
+      {
+        type: "ol",
+        items: [
+          "IIIT Hyderabad: ₹32 lakh median, 177 of 188 graduates placed (94%)",
+          "Birla Institute of Technology and Science, Pilani: ₹17.7 lakh median, 2,554 of 2,883 graduates placed (89%)",
+          "Netaji Subhas University of Technology: ₹16.5 lakh median, 1,362 of 1,725 graduates placed (79%)",
+          "Delhi Technological University: ₹13.3 lakh median, 1,759 of 2,412 graduates placed (73%)",
+          "Shiv Nadar University: ₹12.6 lakh median, 408 of 687 graduates placed (59%)",
+          "COEP Technological University: ₹10.5 lakh median, 587 of 741 graduates placed (79%)",
+          "Jadavpur University: ₹10.5 lakh median, 790 of 868 graduates placed (91%)",
+          "Thapar Institute of Engineering and Technology: ₹10 lakh median, 1,708 of 2,082 graduates placed (82%)",
+          "Vellore Institute of Technology: ₹8.99 lakh median, 4,031 of 5,964 graduates placed (68%)",
+          "Indian Institute of Engineering Science and Technology, Shibpur: ₹8.5 lakh median, 530 of 617 graduates placed (86%)",
+          "Anna University: ₹8 lakh median, 1,149 of 1,588 graduates placed (72%)",
+          "Chandigarh University: ₹8 lakh median, 1,087 of 2,933 graduates placed (37%)",
+          "Lovely Professional University: ₹8 lakh median, 2,754 of 3,891 graduates placed (71%)",
+          "Amrita Vishwa Vidyapeetham: ₹7.75 lakh median, 1,879 of 2,634 graduates placed (71%)",
+          "Kalinga Institute of Industrial Technology: ₹7.4 lakh median, 1,236 of 3,547 graduates placed (35%)",
+          "PSG College of Technology: ₹7 lakh median, 831 of 1,114 graduates placed (75%)",
+          "Graphic Era (Deemed to be University): ₹6.5 lakh median, 662 of 1,072 graduates placed (62%)"
+        ]
+      },
+      {
+        type: "h2",
+        text: "IIMs and top B-schools ranked by median salary (MBA/PGDM)"
+      },
+      {
+        type: "p",
+        text: "B-school placement rates are close to 100% because most students join for placements. That makes the median, not the placement rate, the number to compare."
+      },
+      {
+        type: "ol",
+        items: [
+          "IIM Bangalore: ₹32.5 lakh median, 517 of 517 graduates placed (100%)",
+          "S. P. Jain Institute of Management and Research: ₹31.5 lakh median, 292 of 292 graduates placed (100%)",
+          "IIM Ahmedabad: ₹31 lakh median, 434 of 444 graduates placed (98%)",
+          "IIM Calcutta: ₹30 lakh median, 528 of 528 graduates placed (100%)",
+          "IIM Lucknow: ₹30 lakh median, 614 of 614 graduates placed (100%)",
+          "XLRI Xavier School of Management: ₹28 lakh median, 382 of 384 graduates placed (99%)",
+          "IIM Kozhikode: ₹27 lakh median, 547 of 547 graduates placed (100%)",
+          "IIM Shillong: ₹25.7 lakh median, 281 of 281 graduates placed (100%)",
+          "IIM Indore: ₹25.5 lakh median, 633 of 635 graduates placed (100%)",
+          "Indian Institute of Foreign Trade: ₹25 lakh median, 399 of 399 graduates placed (100%)",
+          "SVKM's Narsee Monjee Institute of Management Studies: ₹20 lakh median, 600 of 600 graduates placed (100%)",
+          "IIM Rohtak: ₹19.3 lakh median, 227 of 227 graduates placed (100%)",
+          "IIM Tiruchirappalli: ₹18.1 lakh median, 383 of 386 graduates placed (99%)",
+          "IIM Ranchi: ₹18 lakh median, 340 of 340 graduates placed (100%)",
+          "IIM Udaipur: ₹18 lakh median, 315 of 315 graduates placed (100%)",
+          "IIM Raipur: ₹17.5 lakh median, 302 of 302 graduates placed (100%)",
+          "IIM Nagpur: ₹16 lakh median, 255 of 259 graduates placed (98%)",
+          "Institute of Management Technology Ghaziabad: ₹15.9 lakh median, 585 of 608 graduates placed (96%)",
+          "IIM Amritsar: ₹15.6 lakh median, 277 of 278 graduates placed (100%)",
+          "IIM Visakhapatnam: ₹15.5 lakh median, 255 of 267 graduates placed (96%)",
+          "IIM Kashipur: ₹15 lakh median, 308 of 318 graduates placed (97%)",
+          "Symbiosis International University: ₹12.7 lakh median, 2,643 of 3,384 graduates placed (78%)",
+          "Tata Institute of Social Sciences: ₹8.99 lakh median, 987 of 1,321 graduates placed (75%)"
+        ]
+      },
+      {
+        type: "h2",
+        text: "National law universities ranked by median salary (5-year LLB)"
+      },
+      {
+        type: "ol",
+        items: [
+          "West Bengal National University of Juridical Sciences: ₹20 lakh median, 122 of 127 graduates placed (96%)",
+          "Gujarat National Law University: ₹18 lakh median, 175 of 181 graduates placed (97%)",
+          "Symbiosis Law School, Pune: ₹18 lakh median, 275 of 301 graduates placed (91%)",
+          "NALSAR University of Law: ₹17.5 lakh median, 108 of 115 graduates placed (94%)",
+          "National Law School of India University: ₹16 lakh median, 70 of 85 graduates placed (82%)"
+        ]
+      },
+      {
+        type: "h2",
+        text: "Delhi University and other arts, science and commerce colleges (3-year UG)"
+      },
+      {
+        type: "p",
+        text: "Placement rates here look low because most graduates of 3-year programmes go on to a master's, a professional course or competitive exams rather than a job. Compare the median salary of those who were placed, not the placement rate."
+      },
+      {
+        type: "ol",
+        items: [
+          "Hindu College: ₹9.5 lakh median, 192 of 1,323 graduates placed (15%)",
+          "Lady Shri Ram College for Women: ₹9.25 lakh median, 350 of 1,299 graduates placed (27%)",
+          "Shri Ram College of Commerce: ₹8.45 lakh median, 525 of 937 graduates placed (56%)",
+          "Miranda House: ₹7.5 lakh median, 252 of 1,600 graduates placed (16%)",
+          "St. Xavier's College, Kolkata: ₹6 lakh median, 371 of 2,073 graduates placed (18%)",
+          "St. Xavier's College, Mumbai: ₹6 lakh median, 201 of 834 graduates placed (24%)",
+          "Christ University: ₹5.36 lakh median, 2,783 of 5,056 graduates placed (55%)",
+          "Loyola College, Chennai: ₹4.5 lakh median, 859 of 2,002 graduates placed (43%)",
+          "Madras Christian College: ₹4 lakh median, 311 of 1,507 graduates placed (21%)"
+        ]
+      },
+      {
+        type: "h2",
+        text: "What these numbers do and do not tell you"
+      },
+      {
+        type: "ul",
+        items: [
+          "They are self-reported by each college to NIRF. NIRF can penalise wrong data, but it does not audit every figure.",
+          "They are college-wide. CSE students usually sit well above the median and civil or metallurgy students below it, so ask current students about your branch.",
+          "\"Placed\" counts only students who took a job. Students who went for higher studies are reported separately, so a low placement rate is not always bad news.",
+          "Salaries are annual cost-to-company offers, not take-home pay.",
+          "One batch can be unusual. Each college page on StudentReview shows the last three batches so you can see the trend."
+        ]
+      },
+      {
+        type: "h2",
+        text: "How to use this list"
+      },
+      {
+        type: "ol",
+        items: [
+          "Shortlist colleges you can realistically get into, using JoSAA, CLAT, CAT or CUET cutoffs.",
+          "Compare their median salary and placement rate for the last three batches, not just the latest one.",
+          "Open each college's Placements page on StudentReview for the full NIRF table and a link to the original PDF.",
+          "Read what current students say about placements for your branch: which companies came, how the placement cell helped and what the median hides."
+        ]
+      },
+      {
+        type: "p",
+        text: "Source: NIRF India Rankings 2025, data submitted by each institution (nirfindia.org). StudentReview is not affiliated with any college. If you studied at one of these colleges, your anonymous review helps the next batch see what the numbers leave out."
+      }
+    ]
+  },
+  {
     slug: 'iit-vs-nit-vs-iiit',
     title: 'IIT vs NIT vs IIIT: Which Is Better? Quick Comparison',
     description:
