@@ -1,0 +1,1571 @@
+[
+ {
+  "slug": "siksha-o-anusandhan",
+  "name": "Siksha 'O' Anusandhan",
+  "type": "DEEMED_UNIVERSITY",
+  "city": "Bhubaneswar",
+  "state": "Odisha",
+  "exams": [
+   "SAAT"
+  ],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 22,
+   "id": "IR-E-U-0363"
+  }
+ },
+ {
+  "slug": "kalasalingam-academy-of-research-and-education",
+  "name": "Kalasalingam Academy of Research and Education",
+  "type": "DEEMED_UNIVERSITY",
+  "city": "Krishnan Koil",
+  "state": "Tamil Nadu",
+  "exams": [],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 33,
+   "id": "IR-E-U-0458"
+  }
+ },
+ {
+  "slug": "koneru-lakshmaiah-education-foundation-kl-university",
+  "name": "Koneru Lakshmaiah Education Foundation (KL University)",
+  "type": "DEEMED_UNIVERSITY",
+  "city": "Vaddeswaram",
+  "state": "Andhra Pradesh",
+  "exams": [
+   "KLEEE"
+  ],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 35,
+   "id": "IR-E-U-0020"
+  }
+ },
+ {
+  "slug": "institute-of-chemical-technology",
+  "name": "Institute of Chemical Technology",
+  "type": "ENGINEERING_COLLEGE",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "exams": [
+   "MHT CET",
+   "JEE Main"
+  ],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 41,
+   "id": "IR-E-U-0308"
+  }
+ },
+ {
+  "slug": "upes-dehradun",
+  "name": "UPES, Dehradun",
+  "type": "PRIVATE_UNIVERSITY",
+  "city": "Dehradun",
+  "state": "Uttarakhand",
+  "exams": [
+   "UPESEAT"
+  ],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 43,
+   "id": "IR-E-U-0564"
+  }
+ },
+ {
+  "slug": "saveetha-institute-of-medical-and-technical-sciences",
+  "name": "Saveetha Institute of Medical and Technical Sciences",
+  "type": "DEEMED_UNIVERSITY",
+  "city": "Chennai",
+  "state": "Tamil Nadu",
+  "exams": [],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 45,
+   "id": "IR-E-I-1441"
+  }
+ },
+ {
+  "slug": "sri-sivasubramaniya-nadar-college-of-engineering",
+  "name": "Sri Sivasubramaniya Nadar College of Engineering",
+  "type": "ENGINEERING_COLLEGE",
+  "city": "Kalavakkam",
+  "state": "Tamil Nadu",
+  "exams": [
+   "TNEA"
+  ],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 47,
+   "id": "IR-E-C-16604"
+  }
+ },
+ {
+  "slug": "manipal-university-jaipur",
+  "name": "Manipal University Jaipur",
+  "type": "PRIVATE_UNIVERSITY",
+  "city": "Jaipur",
+  "state": "Rajasthan",
+  "exams": [
+   "MET"
+  ],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 58,
+   "id": "IR-E-U-0749"
+  }
+ },
+ {
+  "slug": "manipal-institute-of-technology",
+  "name": "Manipal Institute of Technology",
+  "type": "ENGINEERING_COLLEGE",
+  "city": "Manipal",
+  "state": "Karnataka",
+  "exams": [
+   "MET"
+  ],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 59,
+   "id": "IR-E-C-7252"
+  }
+ },
+ {
+  "slug": "madan-mohan-malaviya-university-of-technology",
+  "name": "Madan Mohan Malaviya University of Technology",
+  "type": "STATE_UNIVERSITY",
+  "city": "Gorakhpur",
+  "state": "Uttar Pradesh",
+  "exams": [
+   "JEE Main"
+  ],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 60,
+   "id": "IR-E-U-0739"
+  }
+ },
+ {
+  "slug": "indian-institute-of-space-science-and-technology",
+  "name": "Indian Institute of Space Science and Technology",
+  "type": "ENGINEERING_COLLEGE",
+  "city": "Thiruvananthapuram",
+  "state": "Kerala",
+  "exams": [
+   "JEE Advanced"
+  ],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 61,
+   "id": "IR-E-U-0255"
+  }
+ },
+ {
+  "slug": "national-institute-of-technology-delhi",
+  "name": "National Institute of Technology Delhi",
+  "type": "NIT",
+  "city": "Delhi",
+  "state": "Delhi",
+  "exams": [
+   "JEE Main"
+  ],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 65,
+   "id": "IR-E-U-0622"
+  }
+ },
+ {
+  "slug": "sathyabama-institute-of-science-and-technology",
+  "name": "Sathyabama Institute of Science and Technology",
+  "type": "DEEMED_UNIVERSITY",
+  "city": "Chennai",
+  "state": "Tamil Nadu",
+  "exams": [],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 67,
+   "id": "IR-E-U-0474"
+  }
+ },
+ {
+  "slug": "banasthali-vidyapith",
+  "name": "Banasthali Vidyapith",
+  "type": "DEEMED_UNIVERSITY",
+  "city": "Banasthali",
+  "state": "Rajasthan",
+  "exams": [],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 71,
+   "id": "IR-E-U-0389"
+  }
+ },
+ {
+  "slug": "national-institute-of-technology-srinagar",
+  "name": "National Institute of Technology Srinagar",
+  "type": "NIT",
+  "city": "Srinagar",
+  "state": "Jammu and Kashmir",
+  "exams": [
+   "JEE Main"
+  ],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 73,
+   "id": "IR-E-U-0197"
+  }
+ },
+ {
+  "slug": "m-s-ramaiah-institute-of-technology",
+  "name": "M. S. Ramaiah Institute of Technology",
+  "type": "ENGINEERING_COLLEGE",
+  "city": "Bengaluru",
+  "state": "Karnataka",
+  "exams": [
+   "KCET",
+   "COMEDK UGET"
+  ],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 75,
+   "id": "IR-E-C-1331"
+  }
+ },
+ {
+  "slug": "rajiv-gandhi-institute-of-petroleum-technology",
+  "name": "Rajiv Gandhi Institute of Petroleum Technology",
+  "type": "ENGINEERING_COLLEGE",
+  "city": "Amethi",
+  "state": "Uttar Pradesh",
+  "exams": [],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 78,
+   "id": "IR-E-U-0535"
+  }
+ },
+ {
+  "slug": "sant-longowal-institute-of-engineering-and-technology",
+  "name": "Sant Longowal Institute of Engineering and Technology",
+  "type": "ENGINEERING_COLLEGE",
+  "city": "Longowal",
+  "state": "Punjab",
+  "exams": [],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 79,
+   "id": "IR-E-U-0384"
+  }
+ },
+ {
+  "slug": "vignans-foundation-for-science-technology-and-research",
+  "name": "Vignan's Foundation for Science, Technology and Research",
+  "type": "DEEMED_UNIVERSITY",
+  "city": "Guntur",
+  "state": "Andhra Pradesh",
+  "exams": [],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 80,
+   "id": "IR-E-U-0043"
+  }
+ },
+ {
+  "slug": "national-institute-of-technology-jamshedpur",
+  "name": "National Institute of Technology Jamshedpur",
+  "type": "NIT",
+  "city": "Jamshedpur",
+  "state": "Jharkhand",
+  "exams": [
+   "JEE Main"
+  ],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 82,
+   "id": "IR-E-U-0207"
+  }
+ },
+ {
+  "slug": "national-institute-of-technology-meghalaya",
+  "name": "National Institute of Technology Meghalaya",
+  "type": "NIT",
+  "city": "Shillong",
+  "state": "Meghalaya",
+  "exams": [
+   "JEE Main"
+  ],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 83,
+   "id": "IR-E-U-0619"
+  }
+ },
+ {
+  "slug": "jain-university-bengaluru",
+  "name": "Jain University, Bengaluru",
+  "type": "DEEMED_UNIVERSITY",
+  "city": "Bengaluru",
+  "state": "Karnataka",
+  "exams": [],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 84,
+   "id": "IR-E-U-0223"
+  }
+ },
+ {
+  "slug": "vel-tech-rangarajan-dr-sagunthala-r-and-d-institute-of-science-and-technology",
+  "name": "Vel Tech Rangarajan Dr. Sagunthala R & D Institute of Science and Technology",
+  "type": "DEEMED_UNIVERSITY",
+  "city": "Chennai",
+  "state": "Tamil Nadu",
+  "exams": [],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 87,
+   "id": "IR-E-U-0489"
+  }
+ },
+ {
+  "slug": "andhra-university-college-of-engineering",
+  "name": "Andhra University College of Engineering",
+  "type": "ENGINEERING_COLLEGE",
+  "city": "Visakhapatnam",
+  "state": "Andhra Pradesh",
+  "exams": [
+   "AP EAPCET"
+  ],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 88,
+   "id": "IR-E-C-24004"
+  }
+ },
+ {
+  "slug": "chitkara-university",
+  "name": "Chitkara University",
+  "type": "PRIVATE_UNIVERSITY",
+  "city": "Rajpura",
+  "state": "Punjab",
+  "exams": [],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 89,
+   "id": "IR-E-U-0373"
+  }
+ },
+ {
+  "slug": "defence-institute-of-advanced-technology",
+  "name": "Defence Institute of Advanced Technology",
+  "type": "ENGINEERING_COLLEGE",
+  "city": "Pune",
+  "state": "Maharashtra",
+  "exams": [
+   "GATE"
+  ],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 92,
+   "id": "IR-E-U-0297"
+  }
+ },
+ {
+  "slug": "cv-raman-global-university",
+  "name": "C.V. Raman Global University",
+  "type": "PRIVATE_UNIVERSITY",
+  "city": "Bhubaneswar",
+  "state": "Odisha",
+  "exams": [],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 95,
+   "id": "IR-E-C-30045"
+  }
+ },
+ {
+  "slug": "pandit-deendayal-energy-university",
+  "name": "Pandit Deendayal Energy University",
+  "type": "PRIVATE_UNIVERSITY",
+  "city": "Gandhinagar",
+  "state": "Gujarat",
+  "exams": [],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 98,
+   "id": "IR-E-U-0147"
+  }
+ },
+ {
+  "slug": "national-institute-of-technology-puducherry",
+  "name": "National Institute of Technology Puducherry",
+  "type": "NIT",
+  "city": "Karaikal",
+  "state": "Puducherry",
+  "exams": [
+   "JEE Main"
+  ],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 99,
+   "id": "IR-E-U-0621"
+  }
+ },
+ {
+  "slug": "sri-krishna-college-of-engineering-and-technology",
+  "name": "Sri Krishna College of Engineering and Technology",
+  "type": "ENGINEERING_COLLEGE",
+  "city": "Coimbatore",
+  "state": "Tamil Nadu",
+  "exams": [
+   "TNEA"
+  ],
+  "nirf": {
+   "category": "Engineering",
+   "rank": 100,
+   "id": "IR-E-C-36995"
+  }
+ },
+ {
+  "slug": "homi-bhabha-national-institute",
+  "name": "Homi Bhabha National Institute",
+  "type": "DEEMED_UNIVERSITY",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "exams": [],
+  "nirf": {
+   "category": "University",
+   "rank": 12,
+   "id": "IR-O-U-0304"
+  }
+ },
+ {
+  "slug": "indian-agricultural-research-institute",
+  "name": "Indian Agricultural Research Institute",
+  "type": "DEEMED_UNIVERSITY",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "exams": [],
+  "nirf": {
+   "category": "University",
+   "rank": 16,
+   "id": "IR-O-U-0101"
+  }
+ },
+ {
+  "slug": "jss-academy-of-higher-education-and-research",
+  "name": "JSS Academy of Higher Education and Research",
+  "type": "DEEMED_UNIVERSITY",
+  "city": "Mysuru",
+  "state": "Karnataka",
+  "exams": [],
+  "nirf": {
+   "category": "University",
+   "rank": 21,
+   "id": "IR-O-U-0222"
+  }
+ },
+ {
+  "slug": "andhra-university",
+  "name": "Andhra University",
+  "type": "STATE_UNIVERSITY",
+  "city": "Visakhapatnam",
+  "state": "Andhra Pradesh",
+  "exams": [],
+  "nirf": {
+   "category": "University",
+   "rank": 23,
+   "id": "IR-O-U-0006"
+  }
+ },
+ {
+  "slug": "university-of-kerala",
+  "name": "University of Kerala",
+  "type": "STATE_UNIVERSITY",
+  "city": "Thiruvananthapuram",
+  "state": "Kerala",
+  "exams": [],
+  "nirf": {
+   "category": "University",
+   "rank": 25,
+   "id": "IR-O-U-0260"
+  }
+ },
+ {
+  "slug": "cochin-university-of-science-and-technology",
+  "name": "Cochin University of Science and Technology",
+  "type": "STATE_UNIVERSITY",
+  "city": "Kochi",
+  "state": "Kerala",
+  "exams": [],
+  "nirf": {
+   "category": "University",
+   "rank": 32,
+   "id": "IR-O-U-0253"
+  }
+ },
+ {
+  "slug": "gauhati-university",
+  "name": "Gauhati University",
+  "type": "STATE_UNIVERSITY",
+  "city": "Guwahati",
+  "state": "Assam",
+  "exams": [],
+  "nirf": {
+   "category": "University",
+   "rank": 33,
+   "id": "IR-O-U-0052"
+  }
+ },
+ {
+  "slug": "university-of-kashmir",
+  "name": "University of Kashmir",
+  "type": "STATE_UNIVERSITY",
+  "city": "Srinagar",
+  "state": "Jammu and Kashmir",
+  "exams": [],
+  "nirf": {
+   "category": "University",
+   "rank": 34,
+   "id": "IR-O-U-0196"
+  }
+ },
+ {
+  "slug": "bharathidasan-university",
+  "name": "Bharathidasan University",
+  "type": "STATE_UNIVERSITY",
+  "city": "Tiruchirappalli",
+  "state": "Tamil Nadu",
+  "exams": [],
+  "nirf": {
+   "category": "University",
+   "rank": 36,
+   "id": "IR-O-U-0448"
+  }
+ },
+ {
+  "slug": "babasaheb-bhimrao-ambedkar-university",
+  "name": "Babasaheb Bhimrao Ambedkar University",
+  "type": "STATE_UNIVERSITY",
+  "city": "Lucknow",
+  "state": "Uttar Pradesh",
+  "exams": [
+   "CUET (UG)"
+  ],
+  "nirf": {
+   "category": "University",
+   "rank": 37,
+   "id": "IR-O-U-0498"
+  }
+ },
+ {
+  "slug": "dr-d-y-patil-vidyapeeth-pune",
+  "name": "Dr. D. Y. Patil Vidyapeeth, Pune",
+  "type": "DEEMED_UNIVERSITY",
+  "city": "Pune",
+  "state": "Maharashtra",
+  "exams": [],
+  "nirf": {
+   "category": "University",
+   "rank": 41,
+   "id": "IR-O-I-1110"
+  }
+ },
+ {
+  "slug": "mahatma-gandhi-university-kottayam",
+  "name": "Mahatma Gandhi University, Kottayam",
+  "type": "STATE_UNIVERSITY",
+  "city": "Kottayam",
+  "state": "Kerala",
+  "exams": [],
+  "nirf": {
+   "category": "University",
+   "rank": 43,
+   "id": "IR-O-U-0262"
+  }
+ },
+ {
+  "slug": "alagappa-university",
+  "name": "Alagappa University",
+  "type": "STATE_UNIVERSITY",
+  "city": "Karaikudi",
+  "state": "Tamil Nadu",
+  "exams": [],
+  "nirf": {
+   "category": "University",
+   "rank": 44,
+   "id": "IR-O-U-0435"
+  }
+ },
+ {
+  "slug": "bharathiar-university",
+  "name": "Bharathiar University",
+  "type": "STATE_UNIVERSITY",
+  "city": "Coimbatore",
+  "state": "Tamil Nadu",
+  "exams": [],
+  "nirf": {
+   "category": "University",
+   "rank": 46,
+   "id": "IR-O-U-0447"
+  }
+ },
+ {
+  "slug": "jamia-hamdard",
+  "name": "Jamia Hamdard",
+  "type": "DEEMED_UNIVERSITY",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "exams": [],
+  "nirf": {
+   "category": "University",
+   "rank": 47,
+   "id": "IR-O-U-0107"
+  }
+ },
+ {
+  "slug": "datta-meghe-institute-of-higher-education-and-research",
+  "name": "Datta Meghe Institute of Higher Education and Research",
+  "type": "DEEMED_UNIVERSITY",
+  "city": "Wardha",
+  "state": "Maharashtra",
+  "exams": [],
+  "nirf": {
+   "category": "University",
+   "rank": 49,
+   "id": "IR-O-U-0295"
+  }
+ },
+ {
+  "slug": "bharati-vidyapeeth-pune",
+  "name": "Bharati Vidyapeeth, Pune",
+  "type": "DEEMED_UNIVERSITY",
+  "city": "Pune",
+  "state": "Maharashtra",
+  "exams": [],
+  "nirf": {
+   "category": "University",
+   "rank": 59,
+   "id": "IR-O-I-1361"
+  }
+ },
+ {
+  "slug": "indian-institute-of-management-mumbai",
+  "name": "Indian Institute of Management Mumbai",
+  "type": "MANAGEMENT_INSTITUTE",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "exams": [
+   "CAT"
+  ],
+  "nirf": {
+   "category": "Management",
+   "rank": 6,
+   "id": "IR-M-S-8931"
+  }
+ },
+ {
+  "slug": "symbiosis-institute-of-business-management",
+  "name": "Symbiosis Institute of Business Management",
+  "type": "MANAGEMENT_INSTITUTE",
+  "city": "Pune",
+  "state": "Maharashtra",
+  "exams": [
+   "SNAP"
+  ],
+  "nirf": {
+   "category": "Management",
+   "rank": 11,
+   "id": "IR-M-C-19343"
+  }
+ },
+ {
+  "slug": "indian-institute-of-management-bodh-gaya",
+  "name": "Indian Institute of Management Bodh Gaya",
+  "type": "MANAGEMENT_INSTITUTE",
+  "city": "Gaya",
+  "state": "Bihar",
+  "exams": [
+   "CAT"
+  ],
+  "nirf": {
+   "category": "Management",
+   "rank": 31,
+   "id": "IR-M-U-1006"
+  }
+ },
+ {
+  "slug": "mica",
+  "name": "MICA",
+  "type": "MANAGEMENT_INSTITUTE",
+  "city": "Ahmedabad",
+  "state": "Gujarat",
+  "exams": [
+   "CAT",
+   "MICAT"
+  ],
+  "nirf": {
+   "category": "Management",
+   "rank": 33,
+   "id": "IR-M-S-14875"
+  }
+ },
+ {
+  "slug": "indian-institute-of-management-sambalpur",
+  "name": "Indian Institute of Management Sambalpur",
+  "type": "MANAGEMENT_INSTITUTE",
+  "city": "Sambalpur",
+  "state": "Odisha",
+  "exams": [
+   "CAT"
+  ],
+  "nirf": {
+   "category": "Management",
+   "rank": 34,
+   "id": "IR-M-S-6"
+  }
+ },
+ {
+  "slug": "indian-institute-of-management-jammu",
+  "name": "Indian Institute of Management Jammu",
+  "type": "MANAGEMENT_INSTITUTE",
+  "city": "Jammu",
+  "state": "Jammu and Kashmir",
+  "exams": [
+   "CAT"
+  ],
+  "nirf": {
+   "category": "Management",
+   "rank": 35,
+   "id": "IR-M-U-1004"
+  }
+ },
+ {
+  "slug": "t-a-pai-management-institute",
+  "name": "T. A. Pai Management Institute",
+  "type": "MANAGEMENT_INSTITUTE",
+  "city": "Manipal",
+  "state": "Karnataka",
+  "exams": [
+   "CAT",
+   "XAT",
+   "GMAT"
+  ],
+  "nirf": {
+   "category": "Management",
+   "rank": 39,
+   "id": "IR-M-S-156"
+  }
+ },
+ {
+  "slug": "international-management-institute-new-delhi",
+  "name": "International Management Institute, New Delhi",
+  "type": "MANAGEMENT_INSTITUTE",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "exams": [
+   "CAT",
+   "XAT",
+   "GMAT"
+  ],
+  "nirf": {
+   "category": "Management",
+   "rank": 40,
+   "id": "IR-M-I-1064"
+  }
+ },
+ {
+  "slug": "jaipuria-institute-of-management",
+  "name": "Jaipuria Institute of Management",
+  "type": "MANAGEMENT_INSTITUTE",
+  "city": "Noida",
+  "state": "Uttar Pradesh",
+  "exams": [
+   "CAT",
+   "XAT",
+   "MAT",
+   "CMAT"
+  ],
+  "nirf": {
+   "category": "Management",
+   "rank": 41,
+   "id": "IR-M-S-3283"
+  }
+ },
+ {
+  "slug": "international-management-institute-kolkata",
+  "name": "International Management Institute, Kolkata",
+  "type": "MANAGEMENT_INSTITUTE",
+  "city": "Kolkata",
+  "state": "West Bengal",
+  "exams": [
+   "CAT",
+   "XAT",
+   "GMAT"
+  ],
+  "nirf": {
+   "category": "Management",
+   "rank": 42,
+   "id": "IR-M-I-1408"
+  }
+ },
+ {
+  "slug": "goa-institute-of-management",
+  "name": "Goa Institute of Management",
+  "type": "MANAGEMENT_INSTITUTE",
+  "city": "Sanquelim",
+  "state": "Goa",
+  "exams": [
+   "CAT",
+   "XAT",
+   "GMAT",
+   "CMAT"
+  ],
+  "nirf": {
+   "category": "Management",
+   "rank": 43,
+   "id": "IR-M-S-87"
+  }
+ },
+ {
+  "slug": "xim-university",
+  "name": "XIM University",
+  "type": "MANAGEMENT_INSTITUTE",
+  "city": "Bhubaneswar",
+  "state": "Odisha",
+  "exams": [
+   "XAT",
+   "CAT",
+   "GMAT"
+  ],
+  "nirf": {
+   "category": "Management",
+   "rank": 45,
+   "id": "IR-M-U-0715"
+  }
+ },
+ {
+  "slug": "dr-b-r-ambedkar-college-of-law-andhra-university",
+  "name": "Dr. B. R. Ambedkar College of Law, Andhra University",
+  "type": "LAW_SCHOOL",
+  "city": "Visakhapatnam",
+  "state": "Andhra Pradesh",
+  "exams": [
+   "AP LAWCET"
+  ],
+  "nirf": {
+   "category": "Law",
+   "rank": 16,
+   "id": "IR-L-C-23907"
+  }
+ },
+ {
+  "slug": "alliance-university",
+  "name": "Alliance University",
+  "type": "PRIVATE_UNIVERSITY",
+  "city": "Bengaluru",
+  "state": "Karnataka",
+  "exams": [],
+  "nirf": {
+   "category": "Law",
+   "rank": 20,
+   "id": "IR-L-U-0213"
+  }
+ },
+ {
+  "slug": "central-university-of-south-bihar",
+  "name": "Central University of South Bihar",
+  "type": "STATE_UNIVERSITY",
+  "city": "Gaya",
+  "state": "Bihar",
+  "exams": [
+   "CUET (UG)"
+  ],
+  "nirf": {
+   "category": "Law",
+   "rank": 23,
+   "id": "IR-L-U-0062"
+  }
+ },
+ {
+  "slug": "national-university-of-study-and-research-in-law-ranchi",
+  "name": "National University of Study and Research in Law, Ranchi",
+  "type": "LAW_SCHOOL",
+  "city": "Ranchi",
+  "state": "Jharkhand",
+  "exams": [
+   "CLAT"
+  ],
+  "nirf": {
+   "category": "Law",
+   "rank": 30,
+   "id": "IR-L-U-0600"
+  }
+ },
+ {
+  "slug": "sanjay-gandhi-postgraduate-institute-of-medical-sciences",
+  "name": "Sanjay Gandhi Postgraduate Institute of Medical Sciences",
+  "type": "MEDICAL_COLLEGE",
+  "city": "Lucknow",
+  "state": "Uttar Pradesh",
+  "exams": [],
+  "pgOnlyMedical": true,
+  "nirf": {
+   "category": "Medical",
+   "rank": 5,
+   "id": "IR-D-N-33"
+  }
+ },
+ {
+  "slug": "kasturba-medical-college-manipal",
+  "name": "Kasturba Medical College, Manipal",
+  "type": "MEDICAL_COLLEGE",
+  "city": "Manipal",
+  "state": "Karnataka",
+  "exams": [
+   "NEET UG"
+  ],
+  "nirf": {
+   "category": "Medical",
+   "rank": 10,
+   "id": "IR-D-C-7242"
+  }
+ },
+ {
+  "slug": "sree-chitra-tirunal-institute-for-medical-sciences-and-technology",
+  "name": "Sree Chitra Tirunal Institute for Medical Sciences and Technology",
+  "type": "MEDICAL_COLLEGE",
+  "city": "Thiruvananthapuram",
+  "state": "Kerala",
+  "exams": [],
+  "pgOnlyMedical": true,
+  "nirf": {
+   "category": "Medical",
+   "rank": 17,
+   "id": "IR-D-U-0266"
+  }
+ },
+ {
+  "slug": "all-india-institute-of-medical-sciences-jodhpur",
+  "name": "All India Institute of Medical Sciences, Jodhpur",
+  "type": "MEDICAL_COLLEGE",
+  "city": "Jodhpur",
+  "state": "Rajasthan",
+  "exams": [
+   "NEET UG",
+   "INI-CET"
+  ],
+  "nirf": {
+   "category": "Medical",
+   "rank": 19,
+   "id": "IR-D-U-0689"
+  }
+ },
+ {
+  "slug": "vardhman-mahavir-medical-college-and-safdarjung-hospital",
+  "name": "Vardhman Mahavir Medical College and Safdarjung Hospital",
+  "type": "MEDICAL_COLLEGE",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "exams": [
+   "NEET UG"
+  ],
+  "nirf": {
+   "category": "Medical",
+   "rank": 22,
+   "id": "IR-D-C-32922"
+  }
+ },
+ {
+  "slug": "all-india-institute-of-medical-sciences-bhopal",
+  "name": "All India Institute of Medical Sciences, Bhopal",
+  "type": "MEDICAL_COLLEGE",
+  "city": "Bhopal",
+  "state": "Madhya Pradesh",
+  "exams": [
+   "NEET UG",
+   "INI-CET"
+  ],
+  "nirf": {
+   "category": "Medical",
+   "rank": 25,
+   "id": "IR-D-U-0687"
+  }
+ },
+ {
+  "slug": "all-india-institute-of-medical-sciences-patna",
+  "name": "All India Institute of Medical Sciences, Patna",
+  "type": "MEDICAL_COLLEGE",
+  "city": "Patna",
+  "state": "Bihar",
+  "exams": [
+   "NEET UG",
+   "INI-CET"
+  ],
+  "nirf": {
+   "category": "Medical",
+   "rank": 27,
+   "id": "IR-D-U-0686"
+  }
+ },
+ {
+  "slug": "institute-of-liver-and-biliary-sciences",
+  "name": "Institute of Liver and Biliary Sciences",
+  "type": "MEDICAL_COLLEGE",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "exams": [],
+  "pgOnlyMedical": true,
+  "nirf": {
+   "category": "Medical",
+   "rank": 28,
+   "id": "IR-D-U-0106"
+  }
+ },
+ {
+  "slug": "all-india-institute-of-medical-sciences-raipur",
+  "name": "All India Institute of Medical Sciences, Raipur",
+  "type": "MEDICAL_COLLEGE",
+  "city": "Raipur",
+  "state": "Chhattisgarh",
+  "exams": [
+   "NEET UG",
+   "INI-CET"
+  ],
+  "nirf": {
+   "category": "Medical",
+   "rank": 31,
+   "id": "IR-D-U-0690"
+  }
+ },
+ {
+  "slug": "maharishi-markandeshwar-university-mullana",
+  "name": "Maharishi Markandeshwar University, Mullana",
+  "type": "MEDICAL_COLLEGE",
+  "city": "Ambala",
+  "state": "Haryana",
+  "exams": [
+   "NEET UG"
+  ],
+  "nirf": {
+   "category": "Medical",
+   "rank": 33,
+   "id": "IR-D-U-0168"
+  }
+ },
+ {
+  "slug": "government-medical-college-and-hospital-chandigarh",
+  "name": "Government Medical College and Hospital, Chandigarh",
+  "type": "MEDICAL_COLLEGE",
+  "city": "Chandigarh",
+  "state": "Chandigarh",
+  "exams": [
+   "NEET UG"
+  ],
+  "nirf": {
+   "category": "Medical",
+   "rank": 34,
+   "id": "IR-D-C-29442"
+  }
+ },
+ {
+  "slug": "kasturba-medical-college-mangalore",
+  "name": "Kasturba Medical College, Mangalore",
+  "type": "MEDICAL_COLLEGE",
+  "city": "Mangaluru",
+  "state": "Karnataka",
+  "exams": [
+   "NEET UG"
+  ],
+  "nirf": {
+   "category": "Medical",
+   "rank": 35,
+   "id": "IR-D-C-7251"
+  }
+ },
+ {
+  "slug": "dayanand-medical-college",
+  "name": "Dayanand Medical College",
+  "type": "MEDICAL_COLLEGE",
+  "city": "Ludhiana",
+  "state": "Punjab",
+  "exams": [
+   "NEET UG"
+  ],
+  "nirf": {
+   "category": "Medical",
+   "rank": 36,
+   "id": "IR-D-C-29255"
+  }
+ },
+ {
+  "slug": "jss-medical-college-mysuru",
+  "name": "JSS Medical College, Mysuru",
+  "type": "MEDICAL_COLLEGE",
+  "city": "Mysuru",
+  "state": "Karnataka",
+  "exams": [
+   "NEET UG"
+  ],
+  "nirf": {
+   "category": "Medical",
+   "rank": 37,
+   "id": "IR-D-C-35009"
+  }
+ },
+ {
+  "slug": "sawai-man-singh-medical-college",
+  "name": "Sawai Man Singh Medical College",
+  "type": "MEDICAL_COLLEGE",
+  "city": "Jaipur",
+  "state": "Rajasthan",
+  "exams": [
+   "NEET UG"
+  ],
+  "nirf": {
+   "category": "Medical",
+   "rank": 39,
+   "id": "IR-D-N-17"
+  }
+ },
+ {
+  "slug": "hans-raj-college",
+  "name": "Hans Raj College",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "Delhi",
+  "state": "Delhi",
+  "exams": [
+   "CUET (UG)"
+  ],
+  "nirf": {
+   "category": "College",
+   "rank": 3,
+   "id": "IR-C-C-6425"
+  }
+ },
+ {
+  "slug": "kirori-mal-college",
+  "name": "Kirori Mal College",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "Delhi",
+  "state": "Delhi",
+  "exams": [
+   "CUET (UG)"
+  ],
+  "nirf": {
+   "category": "College",
+   "rank": 4,
+   "id": "IR-C-C-6385"
+  }
+ },
+ {
+  "slug": "ramakrishna-mission-vivekananda-centenary-college",
+  "name": "Ramakrishna Mission Vivekananda Centenary College",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "Kolkata",
+  "state": "West Bengal",
+  "exams": [],
+  "nirf": {
+   "category": "College",
+   "rank": 6,
+   "id": "IR-C-I-1317"
+  }
+ },
+ {
+  "slug": "atma-ram-sanatan-dharm-college",
+  "name": "Atma Ram Sanatan Dharm College",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "exams": [
+   "CUET (UG)"
+  ],
+  "nirf": {
+   "category": "College",
+   "rank": 7,
+   "id": "IR-C-C-22462"
+  }
+ },
+ {
+  "slug": "psgr-krishnammal-college-for-women",
+  "name": "PSGR Krishnammal College for Women",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "Coimbatore",
+  "state": "Tamil Nadu",
+  "exams": [],
+  "nirf": {
+   "category": "College",
+   "rank": 9,
+   "id": "IR-C-C-41046"
+  }
+ },
+ {
+  "slug": "psg-college-of-arts-and-science",
+  "name": "PSG College of Arts and Science",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "Coimbatore",
+  "state": "Tamil Nadu",
+  "exams": [],
+  "nirf": {
+   "category": "College",
+   "rank": 10,
+   "id": "IR-C-C-41124"
+  }
+ },
+ {
+  "slug": "sri-venkateswara-college",
+  "name": "Sri Venkateswara College",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "Delhi",
+  "state": "Delhi",
+  "exams": [
+   "CUET (UG)"
+  ],
+  "nirf": {
+   "category": "College",
+   "rank": 11,
+   "id": "IR-C-C-6369"
+  }
+ },
+ {
+  "slug": "rajagiri-college-of-social-sciences",
+  "name": "Rajagiri College of Social Sciences",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "Ernakulam",
+  "state": "Kerala",
+  "exams": [],
+  "nirf": {
+   "category": "College",
+   "rank": 12,
+   "id": "IR-C-C-11691"
+  }
+ },
+ {
+  "slug": "deshbandhu-college",
+  "name": "Deshbandhu College",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "exams": [
+   "CUET (UG)"
+  ],
+  "nirf": {
+   "category": "College",
+   "rank": 13,
+   "id": "IR-C-C-6409"
+  }
+ },
+ {
+  "slug": "ramakrishna-mission-vidyamandira",
+  "name": "Ramakrishna Mission Vidyamandira",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "Howrah",
+  "state": "West Bengal",
+  "exams": [],
+  "nirf": {
+   "category": "College",
+   "rank": 19,
+   "id": "IR-C-C-11926"
+  }
+ },
+ {
+  "slug": "thiagarajar-college",
+  "name": "Thiagarajar College",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "Madurai",
+  "state": "Tamil Nadu",
+  "exams": [],
+  "nirf": {
+   "category": "College",
+   "rank": 20,
+   "id": "IR-C-C-36513"
+  }
+ },
+ {
+  "slug": "acharya-narendra-dev-college",
+  "name": "Acharya Narendra Dev College",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "exams": [
+   "CUET (UG)"
+  ],
+  "nirf": {
+   "category": "College",
+   "rank": 21,
+   "id": "IR-C-C-6380"
+  }
+ },
+ {
+  "slug": "vo-chidambaram-college",
+  "name": "V.O. Chidambaram College",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "Thoothukudi",
+  "state": "Tamil Nadu",
+  "exams": [],
+  "nirf": {
+   "category": "College",
+   "rank": 22,
+   "id": "IR-C-C-41157"
+  }
+ },
+ {
+  "slug": "university-college-thiruvananthapuram",
+  "name": "University College, Thiruvananthapuram",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "Thiruvananthapuram",
+  "state": "Kerala",
+  "exams": [],
+  "nirf": {
+   "category": "College",
+   "rank": 23,
+   "id": "IR-C-C-43671"
+  }
+ },
+ {
+  "slug": "ramakrishna-mission-residential-college",
+  "name": "Ramakrishna Mission Residential College",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "Kolkata",
+  "state": "West Bengal",
+  "exams": [],
+  "nirf": {
+   "category": "College",
+   "rank": 24,
+   "id": "IR-C-C-42814"
+  }
+ },
+ {
+  "slug": "st-josephs-college-tiruchirappalli",
+  "name": "St. Joseph's College, Tiruchirappalli",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "Tiruchirappalli",
+  "state": "Tamil Nadu",
+  "exams": [],
+  "nirf": {
+   "category": "College",
+   "rank": 25,
+   "id": "IR-C-C-35860"
+  }
+ },
+ {
+  "slug": "daulat-ram-college",
+  "name": "Daulat Ram College",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "Delhi",
+  "state": "Delhi",
+  "exams": [
+   "CUET (UG)"
+  ],
+  "nirf": {
+   "category": "College",
+   "rank": 26,
+   "id": "IR-C-C-6367"
+  }
+ },
+ {
+  "slug": "deen-dayal-upadhyaya-college",
+  "name": "Deen Dayal Upadhyaya College",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "exams": [
+   "CUET (UG)"
+  ],
+  "nirf": {
+   "category": "College",
+   "rank": 27,
+   "id": "IR-C-C-6361"
+  }
+ },
+ {
+  "slug": "ramjas-college",
+  "name": "Ramjas College",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "Delhi",
+  "state": "Delhi",
+  "exams": [
+   "CUET (UG)"
+  ],
+  "nirf": {
+   "category": "College",
+   "rank": 28,
+   "id": "IR-C-C-6371"
+  }
+ },
+ {
+  "slug": "sri-guru-tegh-bahadur-khalsa-college",
+  "name": "Sri Guru Tegh Bahadur Khalsa College",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "Delhi",
+  "state": "Delhi",
+  "exams": [
+   "CUET (UG)"
+  ],
+  "nirf": {
+   "category": "College",
+   "rank": 29,
+   "id": "IR-C-C-6353"
+  }
+ },
+ {
+  "slug": "delhi-college-of-arts-and-commerce",
+  "name": "Delhi College of Arts and Commerce",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "exams": [
+   "CUET (UG)"
+  ],
+  "nirf": {
+   "category": "College",
+   "rank": 30,
+   "id": "IR-C-C-6376"
+  }
+ },
+ {
+  "slug": "lady-irwin-college",
+  "name": "Lady Irwin College",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "Delhi",
+  "state": "Delhi",
+  "exams": [
+   "CUET (UG)"
+  ],
+  "nirf": {
+   "category": "College",
+   "rank": 31,
+   "id": "IR-C-C-27608"
+  }
+ },
+ {
+  "slug": "sri-guru-gobind-singh-college-of-commerce",
+  "name": "Sri Guru Gobind Singh College of Commerce",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "Delhi",
+  "state": "Delhi",
+  "exams": [
+   "CUET (UG)"
+  ],
+  "nirf": {
+   "category": "College",
+   "rank": 32,
+   "id": "IR-C-C-6413"
+  }
+ },
+ {
+  "slug": "gargi-college",
+  "name": "Gargi College",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "Delhi",
+  "state": "Delhi",
+  "exams": [
+   "CUET (UG)"
+  ],
+  "nirf": {
+   "category": "College",
+   "rank": 33,
+   "id": "IR-C-C-6429"
+  }
+ },
+ {
+  "slug": "kristu-jayanti-college",
+  "name": "Kristu Jayanti College",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "Bengaluru",
+  "state": "Karnataka",
+  "exams": [],
+  "nirf": {
+   "category": "College",
+   "rank": 34,
+   "id": "IR-C-C-20653"
+  }
+ },
+ {
+  "slug": "government-home-science-college-chandigarh",
+  "name": "Government Home Science College, Chandigarh",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "Chandigarh",
+  "state": "Chandigarh",
+  "exams": [],
+  "nirf": {
+   "category": "College",
+   "rank": 35,
+   "id": "IR-C-C-29284"
+  }
+ },
+ {
+  "slug": "dyal-singh-college",
+  "name": "Dyal Singh College",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "exams": [
+   "CUET (UG)"
+  ],
+  "nirf": {
+   "category": "College",
+   "rank": 36,
+   "id": "IR-C-C-6432"
+  }
+ },
+ {
+  "slug": "ramanujan-college",
+  "name": "Ramanujan College",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "exams": [
+   "CUET (UG)"
+  ],
+  "nirf": {
+   "category": "College",
+   "rank": 37,
+   "id": "IR-C-C-6431"
+  }
+ },
+ {
+  "slug": "maitreyi-college",
+  "name": "Maitreyi College",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "exams": [
+   "CUET (UG)"
+  ],
+  "nirf": {
+   "category": "College",
+   "rank": 38,
+   "id": "IR-C-C-6391"
+  }
+ },
+ {
+  "slug": "shaheed-bhagat-singh-college",
+  "name": "Shaheed Bhagat Singh College",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "New Delhi",
+  "state": "Delhi",
+  "exams": [
+   "CUET (UG)"
+  ],
+  "nirf": {
+   "category": "College",
+   "rank": 39,
+   "id": "IR-C-C-6421"
+  }
+ },
+ {
+  "slug": "dhanalakshmi-srinivasan-college-of-arts-and-science-for-women",
+  "name": "Dhanalakshmi Srinivasan College of Arts & Science for Women",
+  "type": "ARTS_SCIENCE_COLLEGE",
+  "city": "Perambalur",
+  "state": "Tamil Nadu",
+  "exams": [],
+  "nirf": {
+   "category": "College",
+   "rank": 40,
+   "id": "IR-C-C-35868"
+  }
+ }
+]
