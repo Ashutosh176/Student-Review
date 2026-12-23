@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { authApi } from '@/api/auth.api';
 import { apiErrorMessage } from '@/api/client';
 import { useAuthStore } from '@/store/authStore';
+import { postAuthPath } from '@/lib/authRedirect';
 
 // Minimal typing for Google Identity Services (https://accounts.google.com/gsi/client).
 interface GoogleId {
@@ -41,6 +42,8 @@ function loadScript() {
  */
 export function GoogleSignInButton({ context }: { context: 'signin' | 'signup' }) {
   const navigate = useNavigate();
+  const location = useLocation();
+  const afterAuth = postAuthPath(location.state);
   const setAccessToken = useAuthStore((s) => s.setAccessToken);
   const ref = useRef<HTMLDivElement>(null);
   const [error, setError] = useState<string | null>(null);
@@ -62,7 +65,7 @@ export function GoogleSignInButton({ context }: { context: 'signin' | 'signup' }
             try {
               const res = await authApi.google(credential);
               setAccessToken(res.accessToken, res.user);
-              navigate('/', { replace: true });
+              navigate(afterAuth, { replace: true });
             } catch (err) {
               setError(apiErrorMessage(err));
             } finally {
@@ -83,7 +86,7 @@ export function GoogleSignInButton({ context }: { context: 'signin' | 'signup' }
     return () => {
       cancelled = true;
     };
-  }, [context, navigate, setAccessToken]);
+  }, [context, navigate, setAccessToken, afterAuth]);
 
   if (!CLIENT_ID) return null;
 

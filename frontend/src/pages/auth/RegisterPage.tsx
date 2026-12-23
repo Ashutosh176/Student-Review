@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
 import { Helmet } from 'react-helmet-async';
 import { authApi } from '@/api/auth.api';
@@ -8,11 +8,14 @@ import { useAuthStore } from '@/store/authStore';
 import { Logo } from '@/components/Logo';
 import { AuthCard } from '@/layouts/AuthLayout';
 import { GoogleSignInButton } from '@/components/GoogleSignInButton';
+import { postAuthPath, reviewReturnPath } from '@/lib/authRedirect';
 
 const STRONG_RE = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
 
 export function RegisterPage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const returnTo = reviewReturnPath(location.state);
   const setAccessToken = useAuthStore((s) => s.setAccessToken);
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
@@ -23,7 +26,7 @@ export function RegisterPage() {
     mutationFn: () => authApi.register({ username, email, password, agreedToTerms: true }),
     onSuccess: (res) => {
       setAccessToken(res.accessToken, res.user);
-      navigate('/', { replace: true });
+      navigate(postAuthPath(location.state), { replace: true });
     },
   });
 
@@ -37,6 +40,11 @@ export function RegisterPage() {
       <div className="mb-5 flex justify-center">
         <Logo className="h-14 w-auto" linkTo={null} />
       </div>
+      {returnTo && (
+        <p className="mb-4 rounded-lg bg-brand/5 px-3 py-2 text-center text-[12.5px] text-ink">
+          Sign up to write your review. You will come straight back to it.
+        </p>
+      )}
       <GoogleSignInButton context="signup" />
       <form
         onSubmit={(e) => {
@@ -79,7 +87,7 @@ export function RegisterPage() {
       </form>
       <div className="mt-4 text-center text-[12.5px] text-sub">
         Already have an account?{' '}
-        <Link to="/login" className="font-semibold text-brand">
+        <Link to="/login" state={location.state} className="font-semibold text-brand">
           Log in
         </Link>
       </div>
