@@ -15,7 +15,7 @@ vi.mock('../config/prisma.js', () => ({ prisma: db }));
 vi.mock('./role.util.js', () => ({ getOrCreateRole: vi.fn(async () => ({ id: 'role-student' })) }));
 vi.mock('./email.service.js', () => ({ sendEmail: vi.fn() }));
 
-const { loginWithGoogle } = await import('./auth.service.js');
+import { loginWithGoogle } from './auth.service.js'; // vi.mock calls above are hoisted before this import
 
 const identity = { sub: 'g-123', email: 'asha@example.com', emailVerified: true };
 const active = (extra: Record<string, unknown> = {}) => ({ id: 'u1', username: 'asha', email: 'asha@example.com', status: 'ACTIVE', emailVerifiedAt: new Date(), ...extra });
