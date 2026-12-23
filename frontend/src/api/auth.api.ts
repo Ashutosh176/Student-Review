@@ -10,6 +10,7 @@ export const authApi = {
   register: (input: { username: string; email: string; password: string; agreedToTerms: true }) =>
     unwrap<AuthResponse>(api.post('/auth/register', input)),
   login: (input: { email: string; password: string; rememberMe?: boolean }) => unwrap<AuthResponse>(api.post('/auth/login', input)),
+  google: (credential: string) => unwrap<AuthResponse>(api.post('/auth/google', { credential })),
   logout: () => unwrap<{ loggedOut: boolean }>(api.post('/auth/logout')),
   refresh: () => unwrap<AuthResponse>(api.post('/auth/refresh')),
   me: () => unwrap<SelfUser>(api.get('/auth/me')),

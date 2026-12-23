@@ -44,6 +44,10 @@ export const env = {
     infoFrom: process.env.EMAIL_INFO_FROM ?? 'StudentReview.in <info@studentreview.in>',
   },
 
+  // Sign in with Google: the OAuth Web client ID (public, not a secret). Empty
+  // disables POST /api/auth/google.
+  googleClientId: process.env.GOOGLE_CLIENT_ID ?? '',
+
   // GoDaddy/Titan (or any standard) SMTP — EMAIL_PROVIDER=smtp. Never logged;
   // email.service.ts only ever logs `to`/`subject`, never this object.
   smtp: {

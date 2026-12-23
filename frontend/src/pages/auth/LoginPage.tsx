@@ -7,6 +7,7 @@ import { apiErrorMessage } from '@/api/client';
 import { useAuthStore } from '@/store/authStore';
 import { Logo } from '@/components/Logo';
 import { AuthCard } from '@/layouts/AuthLayout';
+import { GoogleSignInButton } from '@/components/GoogleSignInButton';
 
 export function LoginPage() {
   const navigate = useNavigate();
@@ -32,6 +33,7 @@ export function LoginPage() {
       <div className="mb-5 flex justify-center">
         <Logo className="h-14 w-auto" linkTo={null} />
       </div>
+      <GoogleSignInButton context="signin" />
       <form
         onSubmit={(e) => {
           e.preventDefault();

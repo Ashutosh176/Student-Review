@@ -7,6 +7,7 @@ import { apiErrorMessage } from '@/api/client';
 import { useAuthStore } from '@/store/authStore';
 import { Logo } from '@/components/Logo';
 import { AuthCard } from '@/layouts/AuthLayout';
+import { GoogleSignInButton } from '@/components/GoogleSignInButton';
 
 const STRONG_RE = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
 
@@ -36,6 +37,7 @@ export function RegisterPage() {
       <div className="mb-5 flex justify-center">
         <Logo className="h-14 w-auto" linkTo={null} />
       </div>
+      <GoogleSignInButton context="signup" />
       <form
         onSubmit={(e) => {
           e.preventDefault();

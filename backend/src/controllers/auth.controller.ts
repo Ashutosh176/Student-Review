@@ -34,6 +34,13 @@ export const login = asyncHandler(async (req, res) => {
   ok(res, { accessToken, user: serializeSelfUser({ ...user, roles: roles.map((name) => ({ role: { name } })) }) });
 });
 
+export const google = asyncHandler(async (req, res) => {
+  const identity = await authService.verifyGoogleCredential(req.body.credential);
+  const { accessToken, refreshToken, user, roles } = await authService.loginWithGoogle(identity);
+  setRefreshCookie(res, refreshToken);
+  ok(res, { accessToken, user: serializeSelfUser({ ...user, roles: roles.map((name) => ({ role: { name } })) }) });
+});
+
 export const refresh = asyncHandler(async (req: Request, res: Response) => {
   const token = req.cookies?.[REFRESH_COOKIE];
   if (!token) throw AppError.unauthorized('No refresh token');

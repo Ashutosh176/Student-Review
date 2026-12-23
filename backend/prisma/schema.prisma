@@ -230,6 +230,8 @@ model User {
   username                String        @unique
   email                   String        @unique
   passwordHash            String
+  // Google account "sub" for Sign in with Google; null for email/password-only accounts.
+  googleId                String?       @unique
   status                  AccountStatus @default(ACTIVE)
   emailVerifiedAt         DateTime?
   publicProfileOptIn      Boolean       @default(false)

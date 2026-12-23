@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { OAuth2Client, type TokenPayload } from 'google-auth-library';
 import { env } from '../config/env.js';
 import { prisma } from '../config/prisma.js';
 import { logger } from '../config/logger.js';
@@ -95,6 +96,90 @@ export async function login(input: { email: string; password: string }) {
   if (!user || !valid) throw AppError.unauthorized('Invalid email or password');
   if (user.status !== 'ACTIVE') throw AppError.forbidden('This account is not active');
 
+  await prisma.user.update({ where: { id: user.id }, data: { lastLoginAt: new Date() } });
+  return issueTokenPair(user.id);
+}
+
+// ---- Sign in with Google ---------------------------------------------------
+
+export interface GoogleIdentity {
+  sub: string;
+  email: string;
+  emailVerified: boolean;
+}
+
+let googleClient: OAuth2Client | undefined;
+
+// Checks the ID token's signature, expiry, issuer and that it was issued for
+// our client ID. Exported separately so tests can stub it.
+export async function verifyGoogleCredential(credential: string): Promise<GoogleIdentity> {
+  if (!env.googleClientId) throw AppError.badRequest('Google sign-in is not enabled');
+  googleClient ??= new OAuth2Client(env.googleClientId);
+  let payload: TokenPayload | undefined;
+  try {
+    const ticket = await googleClient.verifyIdToken({ idToken: credential, audience: env.googleClientId });
+    payload = ticket.getPayload();
+  } catch {
+    throw AppError.unauthorized('Google sign-in failed, please try again');
+  }
+  if (!payload?.sub || !payload.email) throw AppError.unauthorized('Google sign-in failed, please try again');
+  return { sub: payload.sub, email: payload.email.toLowerCase(), emailVerified: payload.email_verified === true };
+}
+
+// Usernames are internal handles and never shown on reviews; they are random
+// rather than taken from the Google name so nothing ties a reviewer to it.
+async function uniqueGoogleUsername() {
+  for (let i = 0; i < 5; i++) {
+    const username = `student_${crypto.randomBytes(4).toString('hex')}`;
+    if (!(await prisma.user.findUnique({ where: { username } }))) return username;
+  }
+  throw AppError.conflict('Could not create an account, please try again');
+}
+
+export async function loginWithGoogle(identity: GoogleIdentity) {
+  if (!identity.emailVerified) throw AppError.forbidden('Your Google account email is not verified');
+
+  let user = await prisma.user.findUnique({ where: { googleId: identity.sub } });
+
+  if (!user) {
+    const byEmail = await prisma.user.findFirst({ where: { email: { equals: identity.email, mode: 'insensitive' } } });
+    if (byEmail) {
+      // Google has proven this person owns the email, so link the account.
+      // If the address was never verified here, someone else may have
+      // registered it with their own password: drop that password and
+      // every session so only the real owner keeps access.
+      const unverified = !byEmail.emailVerifiedAt;
+      user = await prisma.user.update({
+        where: { id: byEmail.id },
+        data: {
+          googleId: identity.sub,
+          emailVerifiedAt: byEmail.emailVerifiedAt ?? new Date(),
+          ...(unverified ? { passwordHash: await hashPassword(crypto.randomBytes(32).toString('hex')) } : {}),
+        },
+      });
+      if (unverified) {
+        await prisma.refreshToken.updateMany({ where: { userId: user.id, revokedAt: null }, data: { revokedAt: new Date() } });
+      }
+    }
+  }
+
+  if (!user) {
+    const studentRole = await getOrCreateRole('STUDENT');
+    user = await prisma.user.create({
+      data: {
+        username: await uniqueGoogleUsername(),
+        email: identity.email,
+        googleId: identity.sub,
+        // No password: the account signs in with Google. "Forgot password"
+        // can still set one later.
+        passwordHash: await hashPassword(crypto.randomBytes(32).toString('hex')),
+        emailVerifiedAt: new Date(),
+        roles: { create: [{ roleId: studentRole.id }] },
+      },
+    });
+  }
+
+  if (user.status !== 'ACTIVE') throw AppError.forbidden('This account is not active');
   await prisma.user.update({ where: { id: user.id }, data: { lastLoginAt: new Date() } });
   return issueTokenPair(user.id);
 }

@@ -39,3 +39,7 @@ export const resetPasswordSchema = z.object({
 export const verifyEmailSchema = z.object({
   token: z.string().min(1),
 });
+
+export const googleLoginSchema = z.object({
+  credential: z.string().min(20).max(4096),
+});
