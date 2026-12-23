@@ -102,9 +102,12 @@ export function GoogleSignInButton({ context }: { context: 'signin' | 'signup' }
           <Link to="/community-guidelines" className="text-brand">
             Community Guidelines
           </Link>
-          . Your name is never shown on reviews.
+          .
         </p>
       )}
+      <p className="mx-auto mt-2 max-w-[340px] rounded-lg bg-brand/5 px-3 py-2 text-center text-[11.5px] leading-snug text-sub">
+        🔒 We only use your Google account to sign you in. Your name and photo are never stored or shown, and your reviews stay anonymous.
+      </p>
       <div className="mt-4 flex items-center gap-3 text-[11.5px] text-sub">
         <span className="h-px flex-1 bg-line" />
         or use email
