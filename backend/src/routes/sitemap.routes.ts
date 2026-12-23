@@ -10,7 +10,18 @@ import { publicReviewWhere } from '../utils/publishing.js';
 // without routing the whole frontend through the backend.
 const router = Router();
 
-router.get('/sitemap.xml', async (req, res, next) => {
+// Building it reads every college, and Googlebot fetches it often. Keep the
+// last good copy for 10 minutes, and fall back to it if the database blips:
+// a 500 here shows in Search Console as "Couldn't fetch" and stops discovery.
+const TTL_MS = 10 * 60 * 1000;
+let cached: { at: number; xml: string } | null = null;
+
+router.get('/sitemap.xml', async (_req, res, next) => {
+  res.set('Content-Type', 'application/xml');
+  if (cached && Date.now() - cached.at < TTL_MS) {
+    res.send(cached.xml);
+    return;
+  }
   try {
     // Only publicly visible colleges: pending/rejected ones 404 on the site,
     // and 404s listed in a sitemap count against it in Search Console.
@@ -56,9 +67,14 @@ router.get('/sitemap.xml', async (req, res, next) => {
       ),
     ];
 
-    res.set('Content-Type', 'application/xml');
-    res.send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>`);
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>`;
+    cached = { at: Date.now(), xml };
+    res.send(xml);
   } catch (err) {
+    if (cached) {
+      res.send(cached.xml); // stale beats a 500
+      return;
+    }
     next(err);
   }
 });

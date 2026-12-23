@@ -7,7 +7,7 @@ import rateLimit from 'express-rate-limit';
 // got 429s and crawlers silently received the empty SPA shell instead of the
 // college page. These paths get a short in-memory cache and their own, much
 // higher limit.
-const PUBLIC_READ = /^\/api\/(institutions|guides|rankings|faqs)(\/|$|\?)/;
+const PUBLIC_READ = /^\/(api\/(institutions|guides|rankings|faqs)|sitemap\.xml)(\/|$|\?)/;
 
 export function isPublicRead(req: Request): boolean {
   return req.method === 'GET' && !req.headers.authorization && PUBLIC_READ.test(req.originalUrl);
