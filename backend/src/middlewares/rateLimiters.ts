@@ -1,5 +1,6 @@
 import rateLimit from 'express-rate-limit';
 import { env } from '../config/env.js';
+import { isPublicRead } from './publicCache.js';
 
 // General API limiter (spec §26).
 export const generalLimiter = rateLimit({
@@ -7,6 +8,8 @@ export const generalLimiter = rateLimit({
   max: env.rateLimit.max,
   standardHeaders: true,
   legacyHeaders: false,
+  // Public read paths have their own, higher limiter (publicCache.ts).
+  skip: (req) => isPublicRead(req),
   message: { success: false, message: 'Too many requests, please try again later.' },
 });
 

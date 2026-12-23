@@ -9,6 +9,7 @@ import { env } from './config/env.js';
 import { logger } from './config/logger.js';
 import { openApiSpec } from './config/swagger.js';
 import { generalLimiter } from './middlewares/rateLimiters.js';
+import { publicCache, publicReadLimiter } from './middlewares/publicCache.js';
 import { errorHandler, notFoundHandler } from './middlewares/errorHandler.js';
 
 import authRoutes from './routes/auth.routes.js';
@@ -78,6 +79,8 @@ export function createApp() {
       },
     }),
   );
+  app.use(publicCache);
+  app.use(publicReadLimiter);
   app.use(generalLimiter);
 
   app.get('/health', (_req, res) => res.json({ success: true, data: { status: 'ok' } }));
