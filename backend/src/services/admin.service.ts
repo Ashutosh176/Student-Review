@@ -1,3 +1,4 @@
+import { summarizeSignups } from './signupStats.js';
 import { prisma } from '../config/prisma.js';
 import { AppError } from '../utils/AppError.js';
 import { toSlug } from '../utils/slug.js';
@@ -44,7 +45,15 @@ export async function platformAnalytics() {
     prisma.review.count({ where: { status: 'APPROVED', createdAt: { gte: since7d } } }),
     prisma.review.count({ where: { status: 'REJECTED', createdAt: { gte: since7d } } }),
   ]);
-  return { dailyActiveUsers: dau, newUsers7d, reviewsApproved7d: approved7d, reviewsRejected7d: rejected7d };
+  const recent = await prisma.user.findMany({
+    where: { createdAt: { gte: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000) } },
+    select: { createdAt: true, googleId: true, _count: { select: { reviews: true } } },
+  });
+  const signups = summarizeSignups(
+    recent.map((u) => ({ createdAt: u.createdAt, googleId: u.googleId, reviewCount: u._count.reviews })),
+    new Date(),
+  );
+  return { dailyActiveUsers: dau, newUsers7d, reviewsApproved7d: approved7d, reviewsRejected7d: rejected7d, signups };
 }
 
 export async function listUsers(params: { q?: string; page: number; pageSize: number }) {

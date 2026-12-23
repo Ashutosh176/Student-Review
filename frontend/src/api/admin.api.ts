@@ -235,7 +235,7 @@ export interface AdminCategoryRow {
 
 export const adminApi = {
   dashboard: () => unwrap<DashboardStats>(api.get('/admin/dashboard')),
-  analytics: () => unwrap<{ dailyActiveUsers: number; newUsers7d: number; reviewsApproved7d: number; reviewsRejected7d: number }>(api.get('/admin/analytics')),
+  analytics: () => unwrap<{ dailyActiveUsers: number; newUsers7d: number; reviewsApproved7d: number; reviewsRejected7d: number; signups?: SignupStats }>(api.get('/admin/analytics')),
 
   users: async (params: { q?: string; page?: number; pageSize?: number }) => {
     const res = await api.get<ApiSuccess<AdminUserRow[]>>('/admin/users', { params });
@@ -418,4 +418,16 @@ export interface ReviewCoverage {
   target: number;
   totals: { institutions: number; atTarget: number; withNoReviews: number };
   items: ReviewCoverageRow[];
+}
+
+export interface SignupBucket {
+  google: number;
+  email: number;
+  googleWithReview: number;
+  emailWithReview: number;
+}
+export interface SignupStats {
+  last7d: SignupBucket;
+  last30d: SignupBucket;
+  daily: { date: string; google: number; email: number }[];
 }
