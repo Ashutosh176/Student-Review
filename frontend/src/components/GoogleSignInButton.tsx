@@ -37,13 +37,23 @@ function loadScript() {
 
 /**
  * "Continue with Google". Signs in, or creates an account on first use, then
- * lands on the home page like the email login. Renders nothing until
+ * lands on the home page like the email login (or on `redirectTo` when given).
+ * `compact` drops the "or use email" divider and shortens the note, for
+ * small cards such as the home-page review prompt. Renders nothing until
  * VITE_GOOGLE_CLIENT_ID is set.
  */
-export function GoogleSignInButton({ context }: { context: 'signin' | 'signup' }) {
+export function GoogleSignInButton({
+  context,
+  redirectTo,
+  compact = false,
+}: {
+  context: 'signin' | 'signup';
+  redirectTo?: string;
+  compact?: boolean;
+}) {
   const navigate = useNavigate();
   const location = useLocation();
-  const afterAuth = postAuthPath(location.state);
+  const afterAuth = redirectTo ?? postAuthPath(location.state);
   const setAccessToken = useAuthStore((s) => s.setAccessToken);
   const ref = useRef<HTMLDivElement>(null);
   const [error, setError] = useState<string | null>(null);
@@ -76,7 +86,7 @@ export function GoogleSignInButton({ context }: { context: 'signin' | 'signup' }
         window.google.accounts.id.renderButton(ref.current, {
           type: 'standard',
           theme: 'outline',
-          size: 'large',
+          size: compact ? 'medium' : 'large',
           shape: 'pill',
           text: context === 'signup' ? 'signup_with' : 'continue_with',
           width: Math.min(ref.current.offsetWidth || 320, 400),
@@ -89,6 +99,23 @@ export function GoogleSignInButton({ context }: { context: 'signin' | 'signup' }
   }, [context, navigate, setAccessToken, afterAuth]);
 
   if (!CLIENT_ID) return null;
+
+  if (compact) {
+    return (
+      <div>
+        <div ref={ref} className="flex min-h-[40px] w-full justify-center" aria-busy={busy} />
+        {busy && <p className="mt-1.5 text-center text-xs text-sub">Signing you in…</p>}
+        {error && <p className="mt-1.5 text-center text-xs text-danger">{error}</p>}
+        <p className="mt-1.5 text-center text-[11px] leading-snug text-sub">
+          🔒 Your name and photo are never shown. By continuing you agree to the{' '}
+          <Link to="/terms" className="text-brand">
+            Terms
+          </Link>
+          .
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="mb-4">

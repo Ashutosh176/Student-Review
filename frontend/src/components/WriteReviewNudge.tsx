@@ -1,10 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { GoogleSignInButton } from '@/components/GoogleSignInButton';
+import { useAuthStore } from '@/store/authStore';
 
 // A small card that slides in on the home page, asking visitors who studied
 // at a college to review it. Shows after 12 seconds or half a page of
 // scrolling (people who have looked around), once per 7 days if dismissed.
+// Signed-out visitors also get a one-tap Google sign-up that lands them
+// straight on the review form, since sign-up is where most visitors drop off.
 const KEY = 'sr:reviewNudge:dismissedAt';
+const REVIEW_PATH = '/write-review?utm_source=home_nudge';
 const SNOOZE_MS = 7 * 24 * 60 * 60 * 1000;
 
 function snoozed(): boolean {
@@ -18,6 +23,7 @@ function snoozed(): boolean {
 
 export function WriteReviewNudge() {
   const [open, setOpen] = useState(false);
+  const signedIn = useAuthStore((s) => Boolean(s.user));
 
   useEffect(() => {
     if (snoozed()) return;
@@ -59,13 +65,19 @@ export function WriteReviewNudge() {
         shown.
       </p>
       <div className="mt-3 flex items-center gap-2">
-        <Link to="/write-review?utm_source=home_nudge" onClick={dismiss} className="btn btn-primary btn-sm">
+        <Link to={REVIEW_PATH} onClick={dismiss} className="btn btn-primary btn-sm">
           Write your review
         </Link>
         <button type="button" onClick={dismiss} className="btn btn-ghost btn-sm">
           Not now
         </button>
       </div>
+      {!signedIn && (
+        <div className="mt-3 border-t border-line pt-3">
+          <p className="mb-2 text-center text-[11.5px] text-sub">New here? Sign up in one tap and go straight to the form:</p>
+          <GoogleSignInButton context="signup" redirectTo={REVIEW_PATH} compact />
+        </div>
+      )}
       <p className="mt-2 text-[11.5px] text-sub">Current students, alumni and former students can review. Applicants can share their admission experience.</p>
     </div>
   );
