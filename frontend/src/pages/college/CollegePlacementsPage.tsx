@@ -107,6 +107,24 @@ export function CollegePlacementsPage() {
         </div>
       )}
 
+      {stats && (
+        <div className="card">
+          <h4 className="mb-1.5 text-sm">Making sense of these numbers</h4>
+          <ul className="space-y-1 text-[13px]">
+            <li>
+              <Link to="/guides/how-to-check-college-placement-claims" className="text-brand hover:underline">
+                How to read a college&apos;s real placement record
+              </Link>
+            </li>
+            <li>
+              <Link to="/guides/highest-median-salary-colleges-india" className="text-brand hover:underline">
+                Colleges ranked by NIRF median salary
+              </Link>
+            </li>
+          </ul>
+        </div>
+      )}
+
       {!stats && inst.summary.reviewCount > 0 && (
         <div className="card py-8 text-center text-[13px] text-sub">
           Official placement figures for {inst.name} aren't available yet. They appear here when the college reports them to NIRF.

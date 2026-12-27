@@ -698,7 +698,8 @@ function placementsHtml(inst: InstitutionDetail): string {
   return `<h2>${escapeHtml(inst.name)} placements: NIRF ${inst.placementStats.year} data</h2>
     <p>Placement figures for the last three graduating batches, as reported by ${escapeHtml(inst.name)} to the National Institutional Ranking Framework (NIRF). "Placed" does not include students who went on to higher studies.</p>
     ${tables}
-    <p>Source: NIRF India Rankings ${inst.placementStats.year}, institution data (${escapeHtml(inst.placementStats.nirfId)}).</p>`;
+    <p>Source: NIRF India Rankings ${inst.placementStats.year}, institution data (${escapeHtml(inst.placementStats.nirfId)}).</p>
+    <p>Read more: <a href="/guides/how-to-check-college-placement-claims">How to read a college's real placement record</a> · <a href="/guides/highest-median-salary-colleges-india">Colleges ranked by NIRF median salary</a></p>`;
 }
 
 function faqsHtml(inst: InstitutionDetail): string {
