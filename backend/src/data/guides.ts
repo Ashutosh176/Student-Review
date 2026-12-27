@@ -756,11 +756,16 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'how-to-check-college-placement-claims',
-    title: "How to Check a College's Placement Claims",
+    title: "How to Check a College's Real Placement Record (NIRF Data)",
     description:
-      'Highest package, average package and "100% placement" explained, and the questions and data that show what placements really look like.',
-    updatedAt: '2026-10-31',
-    relatedColleges: [],
+      'Why "100% placement" and highest packages mislead, how to read a NIRF placement table step by step, and real examples from NIRF 2025 data.',
+    updatedAt: '2026-12-28',
+    relatedColleges: [
+      'indian-institute-of-technology-kanpur',
+      'hindu-college',
+      'national-institute-of-technology-patna',
+      'international-institute-of-information-technology-hyderabad',
+    ],
     blocks: [
       {
         type: 'p',
@@ -793,6 +798,38 @@ export const GUIDES: Guide[] = [
       {
         type: 'p',
         text: "Colleges that take part in NIRF submit placement data for their graduating batches, including the number of students placed, the number who went on to higher studies, and the median salary. This data is published with the rankings. Compare it with the college's own claims. Large gaps between the two are worth asking about.",
+      },
+      { type: 'h2', text: 'How to read a NIRF placement table, step by step' },
+      {
+        type: 'p',
+        text: "Each college's NIRF data sheet has one placement table per programme (4-year UG, 2-year PG and so on), with three graduating batches. StudentReview shows the same figures on each college's Placements tab. Read it in this order:",
+      },
+      {
+        type: 'ol',
+        items: [
+          'Pick the row for your programme. A college can have a strong MBA and a weak B.Tech, or the other way round, so ignore the programmes you are not applying for.',
+          'Work out placed out of graduated, not placed out of students who registered. This is the number that "100% placement" banners avoid.',
+          'Add the students who went on to higher studies. Placed plus higher studies, out of graduated, tells you how many students had a clear next step. The rest are the ones a brochure never mentions.',
+          'Read the median salary as the middle package among students who were placed. If only a small share was placed, the median describes that small group, not the whole batch.',
+          'Compare all three batches. One good year can be luck. A median or placement rate that keeps falling is a trend worth asking about.',
+        ],
+      },
+      { type: 'h2', text: 'Three real examples from NIRF 2025 data' },
+      {
+        type: 'p',
+        text: "These are the colleges' own figures for the 2023-24 graduating batch, as submitted for NIRF 2025. They are not criticisms of any college. They show why one number on its own can mislead.",
+      },
+      {
+        type: 'ul',
+        items: [
+          'IIT Kanpur, B.Tech: 754 of 1,133 graduates were placed, which looks like only 67%. But another 283 went on to higher studies, so 1,037 of 1,133 (about 92%) had a job or a place for further study. A low placement rate is not always bad news; check the higher studies column first.',
+          'Hindu College (Delhi University), 3-year UG: the median salary of ₹9.5 lakh looks excellent, but only 192 of 1,323 graduates (about 15%) were placed, while 723 went on to higher studies. Most students at an arts and science college go on to a master\'s degree, so the median describes a small group. Choose such a college for its teaching and further-study record, not its median package.',
+          'NIT Patna, B.Tech: 601 of 626 graduates were placed in 2022-23, with a median of ₹9.88 lakh. In 2023-24, 591 of 738 were placed (80%) and the median was ₹7 lakh. One batch is not a verdict, but this is exactly the kind of change to ask current students about.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'To compare many colleges at once, see our list of colleges ranked by NIRF median salary, and open the Placements tab on any college page for its full three-year table.',
       },
       { type: 'h2', text: 'Talk to the people who were placed (or were not)' },
       {
