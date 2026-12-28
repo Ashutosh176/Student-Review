@@ -64,7 +64,7 @@ const TYPE_LABELS: Record<string, string> = {
   NIT: 'National Institute of Technology (Institution of National Importance)',
   IIIT: 'Indian Institute of Information Technology',
   PRIVATE_UNIVERSITY: 'Private university',
-  STATE_UNIVERSITY: 'State university',
+  STATE_UNIVERSITY: 'Public university',
   DEEMED_UNIVERSITY: 'Deemed university',
   ENGINEERING_COLLEGE: 'Engineering college',
   MANAGEMENT_INSTITUTE: 'Management institute',

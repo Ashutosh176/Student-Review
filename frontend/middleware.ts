@@ -363,7 +363,7 @@ const TYPE_LABELS: Record<string, string> = {
   NIT: 'National Institute of Technology (Institution of National Importance)',
   IIIT: 'Indian Institute of Information Technology',
   PRIVATE_UNIVERSITY: 'Private university',
-  STATE_UNIVERSITY: 'State university',
+  STATE_UNIVERSITY: 'Public university',
   DEEMED_UNIVERSITY: 'Deemed university',
   ENGINEERING_COLLEGE: 'Engineering college',
   MANAGEMENT_INSTITUTE: 'Management institute',
@@ -768,7 +768,7 @@ const HOME_COLLEGE_TYPES: { type: string; label: string; blurb: string; icon: st
   { type: 'MANAGEMENT_INSTITUTE', label: 'MBA colleges', blurb: 'IIMs and business schools', icon: '📊' },
   { type: 'MEDICAL_COLLEGE', label: 'Medical colleges', blurb: 'AIIMS and MBBS colleges', icon: '🩺' },
   { type: 'LAW_SCHOOL', label: 'Law colleges', blurb: 'National Law Universities and more', icon: '⚖️' },
-  { type: 'STATE_UNIVERSITY', label: 'State universities', blurb: 'Public universities across India', icon: '🎓' },
+  { type: 'STATE_UNIVERSITY', label: 'Public universities', blurb: 'Central and state universities', icon: '🎓' },
   { type: 'PRIVATE_UNIVERSITY', label: 'Private universities', blurb: 'Private and deemed universities', icon: '🏫' },
   { type: 'ARTS_SCIENCE_COLLEGE', label: 'Arts, science and commerce', blurb: 'DU colleges and more', icon: '📚' },
 ];

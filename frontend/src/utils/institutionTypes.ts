@@ -24,7 +24,7 @@ export const INSTITUTION_TYPE_LABELS: Record<InstitutionType, string> = {
   NIT: 'NIT',
   IIIT: 'IIIT',
   PRIVATE_UNIVERSITY: 'Private University',
-  STATE_UNIVERSITY: 'State University',
+  STATE_UNIVERSITY: 'Public University',
   DEEMED_UNIVERSITY: 'Deemed University',
   ENGINEERING_COLLEGE: 'Engineering College',
   MANAGEMENT_INSTITUTE: 'Management Institute',
